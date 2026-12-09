@@ -1,616 +1,664 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Authentic Services, LLC | Social Media Marketing &amp; Brand Storytelling</title>
-  <!-- Load Inter Font -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <!-- Load Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
-          },
-          colors: {
-            brandNavy: '#0B1F3A',
-            brandNavyLight: '#132D52',
-            brandCobalt: '#1D4ED8',
-            brandCobaltHover: '#1E40AF',
-            brandSlate: '#475569',
-            brandCoolGrey: '#F1F5F9',
-            brandBorder: '#CBD5E1',
-          }
-        }
+  <title>Authentic Services, LLC | Social Media &amp; Brand Storytelling</title>
+  <style>
+    :root {
+      --navy: #0f2342;
+      --navy-light: #1a365d;
+      --blue: #1d4ed8;
+      --blue-hover: #1e40af;
+      --slate: #475569;
+      --light-grey: #f4f6f9;
+      --border-grey: #dce3ec;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--navy);
+      background-color: var(--white);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Sticky Dark Navy Header */
+    header {
+      background-color: var(--navy);
+      color: var(--white);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 3px solid var(--blue);
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 72px;
+    }
+
+    .brand {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--white);
+      text-decoration: none;
+    }
+
+    .brand span {
+      color: #93c5fd;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+      align-items: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #e2e8f0;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--white);
+    }
+
+    .nav-cta {
+      background-color: var(--blue);
+      color: var(--white) !important;
+      padding: 8px 16px;
+      border-radius: 5px;
+      font-weight: 600 !important;
+    }
+
+    .nav-cta:hover {
+      background-color: var(--blue-hover);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 5px;
+      padding: 7px 12px;
+      color: var(--white);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Light Grey Split-Screen Hero Section */
+    .hero {
+      background-color: var(--light-grey);
+      border-bottom: 1px solid var(--border-grey);
+      padding: 80px 0;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      color: var(--blue);
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 3.8vw, 3.1rem);
+      line-height: 1.15;
+      color: var(--navy);
+      margin-bottom: 20px;
+      font-weight: 800;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: var(--slate);
+      margin-bottom: 32px;
+      max-width: 560px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      background-color: var(--blue);
+      color: var(--white);
+      padding: 14px 26px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.98rem;
+      transition: background-color 0.2s;
+    }
+
+    .btn:hover {
+      background-color: var(--blue-hover);
+    }
+
+    .btn-outline {
+      display: inline-block;
+      background-color: var(--white);
+      color: var(--navy);
+      border: 1px solid var(--border-grey);
+      padding: 14px 26px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.98rem;
+      transition: border-color 0.2s;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--navy);
+    }
+
+    .hero-panel {
+      background-color: var(--navy);
+      color: var(--white);
+      padding: 36px;
+      border-radius: 8px;
+      border-top: 5px solid var(--blue);
+    }
+
+    .hero-panel .mantra {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      color: var(--white);
+    }
+
+    .hero-panel ul {
+      list-style: none;
+      display: grid;
+      gap: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+      padding-top: 18px;
+    }
+
+    .hero-panel li {
+      font-size: 0.95rem;
+      color: #cbd5e1;
+      padding-left: 18px;
+      position: relative;
+    }
+
+    .hero-panel li::before {
+      content: "▪";
+      color: #60a5fa;
+      position: absolute;
+      left: 0;
+    }
+
+    /* Sections */
+    .section {
+      padding: 84px 0;
+    }
+
+    .section-grey {
+      background-color: var(--light-grey);
+      border-top: 1px solid var(--border-grey);
+      border-bottom: 1px solid var(--border-grey);
+    }
+
+    .section-header {
+      margin-bottom: 44px;
+    }
+
+    .section-header h2 {
+      font-size: 2rem;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+
+    .section-header p {
+      color: var(--slate);
+      max-width: 600px;
+      font-size: 1.05rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background-color: var(--white);
+      border: 1px solid var(--border-grey);
+      border-radius: 6px;
+      padding: 30px;
+    }
+
+    .card-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--blue);
+      margin-bottom: 10px;
+    }
+
+    .card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 12px;
+      color: var(--navy);
+    }
+
+    .card p {
+      color: var(--slate);
+      font-size: 0.96rem;
+    }
+
+    /* 30-60-90 Onboarding Cards */
+    .phase-card {
+      background-color: var(--white);
+      border: 1px solid var(--border-grey);
+      border-left: 4px solid var(--navy);
+      border-radius: 6px;
+      padding: 28px;
+    }
+
+    .phase-card.active-blue {
+      border-left-color: var(--blue);
+    }
+
+    .phase-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--blue);
+      margin-bottom: 6px;
+    }
+
+    .phase-card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+    }
+
+    .phase-card p {
+      color: var(--slate);
+      font-size: 0.95rem;
+    }
+
+    /* Interactive FAQ Accordion */
+    .faq-list {
+      max-width: 780px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .faq-item {
+      border: 1px solid var(--border-grey);
+      border-radius: 6px;
+      background-color: var(--white);
+      overflow: hidden;
+    }
+
+    .faq-question {
+      width: 100%;
+      text-align: left;
+      background: none;
+      border: none;
+      padding: 20px 24px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--navy);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .faq-question:hover {
+      background-color: var(--light-grey);
+    }
+
+    .faq-icon {
+      color: var(--blue);
+      font-size: 1.3rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .faq-answer {
+      display: none;
+      padding: 0 24px 20px 24px;
+      color: var(--slate);
+      font-size: 0.97rem;
+      border-top: 1px solid var(--light-grey);
+    }
+
+    .faq-item.open .faq-answer {
+      display: block;
+      padding-top: 14px;
+    }
+
+    /* Google Form Container */
+    .google-form-wrapper {
+      max-width: 760px;
+      background-color: var(--white);
+      border: 1px solid var(--border-grey);
+      border-top: 4px solid var(--navy);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .google-form-wrapper iframe {
+      display: block;
+      width: 100%;
+      border: none;
+    }
+
+    .form-placeholder {
+      padding: 44px 28px;
+      text-align: center;
+      background-color: var(--light-grey);
+      border: 2px dashed #cbd5e1;
+      margin: 24px;
+      border-radius: 6px;
+    }
+
+    .form-placeholder h3 {
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+      color: var(--navy);
+    }
+
+    .form-placeholder p {
+      color: var(--slate);
+      font-size: 0.95rem;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    /* Footer */
+    footer {
+      background-color: var(--navy);
+      color: #94a3b8;
+      padding: 40px 0;
+      font-size: 0.9rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-mantra {
+      color: var(--white);
+      font-weight: 600;
+    }
+
+    @media (max-width: 820px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
       }
     }
-  </script>
+
+    @media (max-width: 640px) {
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        align-items: flex-start;
+        position: absolute;
+        top: 72px;
+        left: 0;
+        right: 0;
+        background-color: var(--navy);
+        border-bottom: 2px solid var(--blue);
+        padding: 20px 24px;
+        gap: 16px;
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .hero {
+        padding: 56px 0;
+      }
+
+      .section {
+        padding: 60px 0;
+      }
+    }
+  </style>
 </head>
-<body class="font-sans text-brandNavy bg-white antialiased selection:bg-brandCobalt selection:text-white">
+<body>
 
-  <!-- Sticky Corporate Header -->
-  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200">
-    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between">
-      <!-- Geometric Wordmark (No swooshes or shields) -->
-      <a href="#" class="flex items-center gap-3 group">
-        <span class="w-3.5 h-3.5 bg-brandCobalt inline-block rounded-xs transition-transform duration-200 group-hover:scale-110"></span>
-        <span class="text-lg sm:text-xl font-extrabold tracking-tight text-brandNavy">
-          Authentic Services<span class="text-brandCobalt">, LLC</span>
-        </span>
-      </a>
-
-      <!-- Desktop Navigation -->
-      <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-8">
-        <a href="#services" class="text-sm font-semibold text-brandSlate hover:text-brandNavy transition-colors">Services</a>
-        <a href="#process" class="text-sm font-semibold text-brandSlate hover:text-brandNavy transition-colors">Process</a>
-        <a href="#results" class="text-sm font-semibold text-brandSlate hover:text-brandNavy transition-colors">Results</a>
-        <a href="#contact" class="inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold text-white bg-brandCobalt hover:bg-brandCobaltHover rounded-md transition-colors shadow-xs">
-          Start a Project
-        </a>
-      </nav>
-
-      <!-- Mobile Hamburger Button -->
-      <button 
-        id="mobileMenuBtn" 
-        type="button" 
-        aria-label="Toggle Menu" 
-        aria-expanded="false"
-        class="md:hidden inline-flex items-center justify-center p-2.5 rounded-md text-brandNavy border border-slate-300 hover:bg-brandCoolGrey focus:outline-none focus:ring-2 focus:ring-brandCobalt"
-      >
-        <!-- Hamburger Icon -->
-        <svg id="hamburgerIcon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-          <path stroke-linecap="square" stroke-linejoin="miter" d="M4 6h16M4 12h16M4 18h16" />
-        </svg>
-        <!-- Close Icon -->
-        <svg id="closeIcon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-          <path stroke-linecap="square" stroke-linejoin="miter" d="M6 18L18 6M6 6l12 12" />
-        </svg>
-      </button>
-    </div>
-
-    <!-- Mobile Dropdown Navigation -->
-    <div id="mobileMenu" class="hidden md:hidden bg-white border-b border-slate-200 px-5 pt-3 pb-6 space-y-2 shadow-lg">
-      <a href="#services" class="mobile-nav-link block px-3 py-3 rounded-md text-base font-semibold text-brandNavy hover:bg-brandCoolGrey">Services</a>
-      <a href="#process" class="mobile-nav-link block px-3 py-3 rounded-md text-base font-semibold text-brandNavy hover:bg-brandCoolGrey">Process</a>
-      <a href="#results" class="mobile-nav-link block px-3 py-3 rounded-md text-base font-semibold text-brandNavy hover:bg-brandCoolGrey">Results</a>
-      <div class="pt-2">
-        <a href="#contact" class="mobile-nav-link block w-full text-center px-5 py-3 rounded-md text-base font-semibold text-white bg-brandCobalt hover:bg-brandCobaltHover">
-          Start a Project
-        </a>
-      </div>
+  <!-- Sticky Dark Navy Header -->
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">Authentic Services<span>, LLC</span></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">Menu</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#onboarding">30-60-90 Roadmap</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#contact" class="nav-cta">Start Inquiry</a></li>
+      </ul>
     </div>
   </header>
 
-  <!-- Modern Two-Column Hero Section -->
-  <section class="bg-brandNavy text-white py-20 sm:py-28 border-b border-slate-800">
-    <div class="max-w-6xl mx-auto px-5 sm:px-8">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
-        
-        <!-- Left Column: Headline, Mantra, & CTAs -->
-        <div class="lg:col-span-7">
-          <div class="inline-flex items-center gap-2.5 bg-brandNavyLight border border-slate-600/80 px-4 py-1.5 rounded-full mb-7">
-            <span class="w-2 h-2 rounded-full bg-brandCobalt"></span>
-            <span class="text-xs sm:text-sm font-semibold tracking-wide uppercase text-slate-200">
-              Stay genuine, stay authentic.
-            </span>
-          </div>
-
-          <h1 class="text-3xl sm:text-5xl lg:text-[3.25rem] font-extrabold tracking-tight leading-[1.12] mb-6">
-            Turning real brand stories into measurable audience growth.
-          </h1>
-
-          <p class="text-base sm:text-lg text-slate-300 max-w-2xl mb-9 leading-relaxed">
-            Authentic Services, LLC partners with local businesses, founders, and event brands to replace generic social templates with disciplined strategy, on-site content, and clear monthly reporting.
-          </p>
-
-          <div class="flex flex-col sm:flex-row gap-4">
-            <a href="#contact" class="inline-flex items-center justify-center px-7 py-3.5 text-base font-semibold text-white bg-brandCobalt hover:bg-brandCobaltHover rounded-md transition-colors shadow-sm">
-              Book a Discovery Call
-            </a>
-            <a href="#services" class="inline-flex items-center justify-center px-7 py-3.5 text-base font-semibold text-white bg-transparent hover:bg-white/10 border border-slate-500 rounded-md transition-colors">
-              Explore Services
-            </a>
-          </div>
+  <!-- Split-Screen Hero Section -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow">Social Media &amp; Brand Storytelling</div>
+        <h1>Turn real operations into steady audience trust.</h1>
+        <p>Authentic Services, LLC partners with local businesses, event brands, and founders to build structured content engines without the fluff.</p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn">Book a Discovery Call</a>
+          <a href="#onboarding" class="btn-outline">See Our Process</a>
         </div>
+      </div>
 
-        <!-- Right Column: Geometric Agency Snapshot Card -->
-        <div class="lg:col-span-5">
-          <div class="bg-brandNavyLight border border-slate-700 rounded-lg p-6 sm:p-8 shadow-xl">
-            <div class="flex items-center justify-between pb-4 mb-6 border-b border-slate-700">
-              <span class="text-xs font-bold uppercase tracking-widest text-slate-400">Agency Snapshot</span>
-              <span class="px-2.5 py-0.5 text-xs font-semibold bg-brandCobalt/20 text-blue-300 border border-blue-500/30 rounded">Core Focus</span>
-            </div>
-
-            <div class="space-y-4">
-              <!-- Snapshot Item 1 -->
-              <div class="bg-brandNavy/80 border border-slate-700/90 border-l-4 border-l-brandCobalt p-4 rounded-md">
-                <div class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1">Channel Execution</div>
-                <div class="text-base sm:text-lg font-bold text-white">Instagram &amp; TikTok Growth</div>
-                <p class="text-xs sm:text-sm text-slate-300 mt-1">Consistent short-form publishing built to earn organic reach and community trust.</p>
-              </div>
-
-              <!-- Snapshot Item 2 -->
-              <div class="bg-brandNavy/80 border border-slate-700/90 border-l-4 border-l-slate-400 p-4 rounded-md">
-                <div class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1">Production</div>
-                <div class="text-base sm:text-lg font-bold text-white">On-Site Content Capture</div>
-                <p class="text-xs sm:text-sm text-slate-300 mt-1">Real-world photo and vertical video shoots capturing your team and operations in action.</p>
-              </div>
-
-              <!-- Snapshot Item 3 -->
-              <div class="bg-brandNavy/80 border border-slate-700/90 border-l-4 border-l-brandCobalt p-4 rounded-md">
-                <div class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1">Accountability</div>
-                <div class="text-base sm:text-lg font-bold text-white">Monthly Metric Reporting</div>
-                <p class="text-xs sm:text-sm text-slate-300 mt-1">Transparent analytics breakdowns tracking reach, engagement, and audience retention.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
+      <div class="hero-panel">
+        <div class="mantra">"Stay genuine, stay authentic."</div>
+        <ul>
+          <li>Custom Instagram &amp; TikTok content calendars</li>
+          <li>On-site photo and short-form video capture</li>
+          <li>Clear monthly metric reporting and strategy</li>
+          <li>Structured 30-60-90 day client onboarding</li>
+        </ul>
       </div>
     </div>
   </section>
 
-  <!-- Core Services Section (4 Structured Cards) -->
-  <section id="services" class="py-20 sm:py-28 bg-white">
-    <div class="max-w-6xl mx-auto px-5 sm:px-8">
-      <div class="max-w-2xl mb-14">
-        <span class="text-xs font-bold uppercase tracking-widest text-brandCobalt block mb-2">What We Do</span>
-        <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-brandNavy mb-4">
-          Core Services
-        </h2>
-        <p class="text-base sm:text-lg text-brandSlate">
-          Structured, end-to-end social media execution tailored to businesses that value substance over noise.
-        </p>
+  <!-- Core Services Section -->
+  <section id="services" class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Core Services</h2>
+        <p>Practical, hands-on execution built around measurable business outcomes.</p>
       </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
-        <!-- Card 1 -->
-        <div class="bg-white border border-slate-200 border-t-4 border-t-brandNavy rounded-lg p-7 sm:p-9 transition-all duration-200 hover:-translate-y-1 hover:shadow-lg hover:border-slate-300">
-          <div class="flex items-center justify-between mb-4">
-            <span class="text-xs font-bold uppercase tracking-wider text-brandCobalt bg-blue-50 px-2.5 py-1 rounded">01 / Operations</span>
-          </div>
-          <h3 class="text-xl font-bold text-brandNavy mb-3">
-            Social Media Management
-          </h3>
-          <p class="text-brandSlate text-[0.98rem] leading-relaxed">
-            Full-service account management including strategic content calendars, copywriting, scheduled publishing, and daily community engagement across your core platforms.
-          </p>
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-tag">01 / Management</div>
+          <h3>Social Media Management</h3>
+          <p>Full-service channel management including content calendars, copywriting, scheduling, community engagement, and monthly performance reviews.</p>
         </div>
-
-        <!-- Card 2 -->
-        <div class="bg-white border border-slate-200 border-t-4 border-t-brandCobalt rounded-lg p-7 sm:p-9 transition-all duration-200 hover:-translate-y-1 hover:shadow-lg hover:border-slate-300">
-          <div class="flex items-center justify-between mb-4">
-            <span class="text-xs font-bold uppercase tracking-wider text-brandCobalt bg-blue-50 px-2.5 py-1 rounded">02 / Production</span>
-          </div>
-          <h3 class="text-xl font-bold text-brandNavy mb-3">
-            Short-Form Content Creation
-          </h3>
-          <p class="text-brandSlate text-[0.98rem] leading-relaxed">
-            Dedicated on-site filming, photography, and crisp vertical editing engineered specifically for Instagram Reels, TikTok, and YouTube Shorts.
-          </p>
+        <div class="card">
+          <div class="card-tag">02 / Production</div>
+          <h3>Content Creation</h3>
+          <p>On-location filming and editing for Reels, TikToks, and event coverage that highlight the real people and craft behind your brand.</p>
         </div>
-
-        <!-- Card 3 -->
-        <div class="bg-white border border-slate-200 border-t-4 border-t-brandCobalt rounded-lg p-7 sm:p-9 transition-all duration-200 hover:-translate-y-1 hover:shadow-lg hover:border-slate-300">
-          <div class="flex items-center justify-between mb-4">
-            <span class="text-xs font-bold uppercase tracking-wider text-brandCobalt bg-blue-50 px-2.5 py-1 rounded">03 / Positioning</span>
-          </div>
-          <h3 class="text-xl font-bold text-brandNavy mb-3">
-            Brand Storytelling &amp; Identity
-          </h3>
-          <p class="text-brandSlate text-[0.98rem] leading-relaxed">
-            Clear messaging pillars, authentic brand voice guidelines, and cohesive visual formatting that make your business immediately recognizable in crowded feeds.
-          </p>
-        </div>
-
-        <!-- Card 4 -->
-        <div class="bg-white border border-slate-200 border-t-4 border-t-brandNavy rounded-lg p-7 sm:p-9 transition-all duration-200 hover:-translate-y-1 hover:shadow-lg hover:border-slate-300">
-          <div class="flex items-center justify-between mb-4">
-            <span class="text-xs font-bold uppercase tracking-wider text-brandCobalt bg-blue-50 px-2.5 py-1 rounded">04 / Analytics</span>
-          </div>
-          <h3 class="text-xl font-bold text-brandNavy mb-3">
-            Performance &amp; Metric Reporting
-          </h3>
-          <p class="text-brandSlate text-[0.98rem] leading-relaxed">
-            Plain-English monthly performance reviews breaking down watch time, audience growth, top-performing formats, and clear next-step adjustments.
-          </p>
+        <div class="card">
+          <div class="card-tag">03 / Positioning</div>
+          <h3>Brand Storytelling</h3>
+          <p>Profile revamps, messaging frameworks, and repeatable content pillars so every post reinforces who you are and why clients choose you.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Our Process 3-Step Roadmap Section -->
-  <section id="process" class="py-20 sm:py-28 bg-brandCoolGrey border-y border-slate-200">
-    <div class="max-w-6xl mx-auto px-5 sm:px-8">
-      <div class="max-w-2xl mb-14">
-        <span class="text-xs font-bold uppercase tracking-widest text-brandCobalt block mb-2">How We Work</span>
-        <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-brandNavy mb-4">
-          Our Process
-        </h2>
-        <p class="text-base sm:text-lg text-brandSlate">
-          A repeatable three-stage roadmap designed to keep production organized and messaging consistent.
-        </p>
+  <!-- 30-60-90 Day Client Roadmap Section -->
+  <section id="onboarding" class="section section-grey">
+    <div class="container">
+      <div class="section-header">
+        <h2>30-60-90 Day Client Roadmap</h2>
+        <p>Every engagement follows a clear rollout so you always know what is happening next.</p>
+      </div>
+      <div class="grid-3">
+        <div class="phase-card">
+          <div class="phase-label">Days 1–30</div>
+          <h3>Audit &amp; Foundation</h3>
+          <p>Account audit, profile optimization, voice alignment, and building your initial monthly content calendar for approval.</p>
+        </div>
+        <div class="phase-card active-blue">
+          <div class="phase-label">Days 31–60</div>
+          <h3>Consistent Execution</h3>
+          <p>On-site capture sessions, weekly publishing cadence, active audience engagement, and first-month data review.</p>
+        </div>
+        <div class="phase-card">
+          <div class="phase-label">Days 61–90</div>
+          <h3>Scale &amp; Optimize</h3>
+          <p>Doubling down on top-performing formats, launching targeted campaigns or giveaways, and mapping next-quarter growth.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive FAQ Accordion Section -->
+  <section id="faq" class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Common Questions</h2>
+        <p>Click any question below to see how we work.</p>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8">
-        <!-- Step 01 -->
-        <div class="bg-white border border-slate-200 rounded-lg p-7 sm:p-8 flex flex-col justify-between shadow-xs">
-          <div>
-            <div class="inline-block bg-brandNavy text-white font-extrabold text-sm px-3.5 py-1.5 rounded mb-6">
-              01
-            </div>
-            <h3 class="text-xl font-bold text-brandNavy mb-3">
-              Discovery &amp; Audit
-            </h3>
-            <p class="text-brandSlate text-[0.96rem] leading-relaxed">
-              We review your existing social channels, benchmark local and industry competitors, and define the real-world stories your customers care about most.
-            </p>
-          </div>
-          <div class="mt-6 pt-4 border-t border-slate-100 text-xs font-semibold uppercase tracking-wider text-slate-400">
-            Phase 1 &bull; Strategy Foundation
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-question" type="button">
+            Which social platforms do you manage?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            We focus primarily on Instagram and TikTok for short-form video and community growth, with cross-posting support for Facebook and LinkedIn depending on where your customers spend time.
           </div>
         </div>
 
-        <!-- Step 02 -->
-        <div class="bg-white border border-slate-200 rounded-lg p-7 sm:p-8 flex flex-col justify-between shadow-xs">
-          <div>
-            <div class="inline-block bg-brandCobalt text-white font-extrabold text-sm px-3.5 py-1.5 rounded mb-6">
-              02
-            </div>
-            <h3 class="text-xl font-bold text-brandNavy mb-3">
-              Content Calendar &amp; Production
-            </h3>
-            <p class="text-brandSlate text-[0.96rem] leading-relaxed">
-              We map out a structured monthly shoot and posting schedule, capture photo and video assets on location, and edit each piece for platform-native retention.
-            </p>
-          </div>
-          <div class="mt-6 pt-4 border-t border-slate-100 text-xs font-semibold uppercase tracking-wider text-slate-400">
-            Phase 2 &bull; Capture &amp; Editing
+        <div class="faq-item">
+          <button class="faq-question" type="button">
+            Do I get to approve posts before they go live?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            Yes. Every client receives a shared content calendar with drafts, captions, and scheduled dates to review and approve before anything is published.
           </div>
         </div>
 
-        <!-- Step 03 -->
-        <div class="bg-white border border-slate-200 rounded-lg p-7 sm:p-8 flex flex-col justify-between shadow-xs">
-          <div>
-            <div class="inline-block bg-brandNavy text-white font-extrabold text-sm px-3.5 py-1.5 rounded mb-6">
-              03
-            </div>
-            <h3 class="text-xl font-bold text-brandNavy mb-3">
-              Execution &amp; Monthly Reporting
-            </h3>
-            <p class="text-brandSlate text-[0.96rem] leading-relaxed">
-              We handle consistent publishing, active comment management, and deliver a clear monthly report tracking reach, engagement, and growth milestones.
-            </p>
-          </div>
-          <div class="mt-6 pt-4 border-t border-slate-100 text-xs font-semibold uppercase tracking-wider text-slate-400">
-            Phase 3 &bull; Publish &amp; Refine
+        <div class="faq-item">
+          <button class="faq-question" type="button">
+            How do we get started?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            Fill out the client inquiry form below with your current handles and goals. We will review your channels and follow up within one business day to schedule an intro call.
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Results & Standards Section -->
-  <section id="results" class="py-20 sm:py-24 bg-white border-b border-slate-200">
-    <div class="max-w-6xl mx-auto px-5 sm:px-8">
-      <div class="bg-brandNavy text-white rounded-lg p-8 sm:p-12 border border-slate-800">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          <div class="lg:col-span-7">
-            <span class="text-xs font-bold uppercase tracking-widest text-blue-300 block mb-2">Proven Standards</span>
-            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight mb-4">
-              Built for substance, consistency, and long-term brand equity.
-            </h2>
-            <p class="text-slate-300 text-base leading-relaxed">
-              Audiences scroll past over-scripted ads. By documenting real expertise, behind-the-scenes execution, and genuine customer moments, we turn passive scrollers into loyal followers.
-            </p>
-          </div>
-
-          <div class="lg:col-span-5 grid grid-cols-2 gap-4">
-            <div class="bg-brandNavyLight border border-slate-700 p-5 rounded-md">
-              <div class="text-2xl sm:text-3xl font-extrabold text-white mb-1">100%</div>
-              <div class="text-xs sm:text-sm font-medium text-slate-300">Original Brand-Captured Media</div>
-            </div>
-            <div class="bg-brandNavyLight border border-slate-700 p-5 rounded-md">
-              <div class="text-2xl sm:text-3xl font-extrabold text-blue-400 mb-1">Monthly</div>
-              <div class="text-xs sm:text-sm font-medium text-slate-300">Transparent KPI &amp; Growth Audits</div>
-            </div>
-            <div class="col-span-2 bg-brandNavyLight border border-slate-700 p-5 rounded-md flex items-center justify-between">
-              <div>
-                <div class="text-sm font-bold text-white">Multi-Platform Readiness</div>
-                <div class="text-xs text-slate-300 mt-0.5">Instagram Reels &bull; TikTok &bull; LinkedIn &bull; Shorts</div>
-              </div>
-              <span class="w-2.5 h-2.5 bg-brandCobalt inline-block"></span>
-            </div>
-          </div>
-        </div>
+  <!-- Start an Inquiry Section with Google Form Embed Container -->
+  <section id="contact" class="section section-grey">
+    <div class="container">
+      <div class="section-header">
+        <h2>Start an Inquiry</h2>
+        <p>Share a few details about your business and what you want to accomplish.</p>
       </div>
-    </div>
-  </section>
 
-  <!-- Contact / Client Intake Section -->
-  <section id="contact" class="py-20 sm:py-28 bg-brandCoolGrey">
-    <div class="max-w-6xl mx-auto px-5 sm:px-8">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-        
-        <!-- Left Context Column -->
-        <div class="lg:col-span-5">
-          <span class="text-xs font-bold uppercase tracking-widest text-brandCobalt block mb-2">Client Intake</span>
-          <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-brandNavy mb-4">
-            Start a Conversation
-          </h2>
-          <p class="text-base text-brandSlate leading-relaxed mb-8">
-            Ready to elevate your social presence with real storytelling? Fill out the brief intake form and we will follow up within one business day.
-          </p>
-
-          <div class="bg-white border border-slate-200 border-l-4 border-l-brandNavy p-6 rounded-md space-y-4">
-            <div>
-              <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Our Principle</div>
-              <div class="text-base font-bold text-brandNavy mt-1">Stay genuine, stay authentic.</div>
-            </div>
-            <p class="text-sm text-brandSlate">
-              Every engagement starts with a straightforward conversation about your current channels, internal bandwidth, and growth priorities—no pressure or bloated retainers.
-            </p>
-          </div>
+      <div class="google-form-wrapper">
+        <!-- PASTE YOUR GOOGLE FORM <iframe ...></iframe> CODE BELOW AND DELETE THE PLACEHOLDER DIV -->
+        <div class="form-placeholder">
+          <h3>Google Form Embed Ready</h3>
+          <p>Replace this box with your copied Google Form <code>&lt;iframe&gt;</code> code and set <code>width="100%"</code>.</p>
         </div>
-
-        <!-- Right Intake Form Column -->
-        <div class="lg:col-span-7">
-          <div class="bg-white border border-slate-200 rounded-lg p-6 sm:p-10 shadow-sm">
-            <form id="intakeForm" action="https://api.web3forms.com/submit" method="POST" novalidate>
-              <!-- Web3Forms Access Key -->
-              <input type="hidden" name="access_key" id="accessKeyField" value="YOUR_ACCESS_KEY_HERE">
-              <input type="hidden" name="subject" value="New Client Inquiry — Authentic Services, LLC">
-
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-5">
-                <!-- Name -->
-                <div>
-                  <label for="name" class="block text-sm font-semibold text-brandNavy mb-1.5">
-                    Full Name <span class="text-brandCobalt">*</span>
-                  </label>
-                  <input 
-                    type="text" 
-                    id="name" 
-                    name="name" 
-                    placeholder="Alex Rivera" 
-                    required
-                    class="w-full px-4 py-3 text-sm sm:text-base text-brandNavy bg-brandCoolGrey border border-slate-300 rounded-md focus:outline-none focus:border-brandCobalt focus:bg-white transition-colors"
-                  >
-                  <p id="nameError" class="hidden text-xs font-medium text-red-600 mt-1.5">Please enter your full name.</p>
-                </div>
-
-                <!-- Brand / Company -->
-                <div>
-                  <label for="company" class="block text-sm font-semibold text-brandNavy mb-1.5">
-                    Brand / Company <span class="text-brandCobalt">*</span>
-                  </label>
-                  <input 
-                    type="text" 
-                    id="company" 
-                    name="company" 
-                    placeholder="Rivera Athletics" 
-                    required
-                    class="w-full px-4 py-3 text-sm sm:text-base text-brandNavy bg-brandCoolGrey border border-slate-300 rounded-md focus:outline-none focus:border-brandCobalt focus:bg-white transition-colors"
-                  >
-                  <p id="companyError" class="hidden text-xs font-medium text-red-600 mt-1.5">Please enter your brand or company name.</p>
-                </div>
-              </div>
-
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-5">
-                <!-- Email -->
-                <div>
-                  <label for="email" class="block text-sm font-semibold text-brandNavy mb-1.5">
-                    Work Email <span class="text-brandCobalt">*</span>
-                  </label>
-                  <input 
-                    type="email" 
-                    id="email" 
-                    name="email" 
-                    placeholder="alex@company.com" 
-                    required
-                    class="w-full px-4 py-3 text-sm sm:text-base text-brandNavy bg-brandCoolGrey border border-slate-300 rounded-md focus:outline-none focus:border-brandCobalt focus:bg-white transition-colors"
-                  >
-                  <p id="emailError" class="hidden text-xs font-medium text-red-600 mt-1.5">Please enter a valid email address.</p>
-                </div>
-
-                <!-- Service Interest Dropdown -->
-                <div>
-                  <label for="service" class="block text-sm font-semibold text-brandNavy mb-1.5">
-                    Service Interest <span class="text-brandCobalt">*</span>
-                  </label>
-                  <select 
-                    id="service" 
-                    name="service" 
-                    required
-                    class="w-full px-4 py-3 text-sm sm:text-base text-brandNavy bg-brandCoolGrey border border-slate-300 rounded-md focus:outline-none focus:border-brandCobalt focus:bg-white transition-colors"
-                  >
-                    <option value="" disabled selected>Select a service...</option>
-                    <option value="Social Media Management">Social Media Management</option>
-                    <option value="Short-Form Content Creation">Short-Form Content Creation</option>
-                    <option value="Brand Storytelling & Identity">Brand Storytelling &amp; Identity</option>
-                    <option value="Performance & Metric Reporting">Performance &amp; Metric Reporting</option>
-                    <option value="Full-Service Retainer">Full-Service Retainer</option>
-                  </select>
-                  <p id="serviceError" class="hidden text-xs font-medium text-red-600 mt-1.5">Please select a primary service.</p>
-                </div>
-              </div>
-
-              <!-- Project Goals Textarea -->
-              <div class="mb-6">
-                <label for="goals" class="block text-sm font-semibold text-brandNavy mb-1.5">
-                  Project Goals <span class="text-brandCobalt">*</span>
-                </label>
-                <textarea 
-                  id="goals" 
-                  name="goals" 
-                  rows="4" 
-                  placeholder="Tell us about your current social media channels, target audience, and what success looks like over the next 90 days..." 
-                  required
-                  class="w-full px-4 py-3 text-sm sm:text-base text-brandNavy bg-brandCoolGrey border border-slate-300 rounded-md focus:outline-none focus:border-brandCobalt focus:bg-white transition-colors"
-                ></textarea>
-                <p id="goalsError" class="hidden text-xs font-medium text-red-600 mt-1.5">Please share a brief overview of your project goals (at least 10 characters).</p>
-              </div>
-
-              <button 
-                type="submit" 
-                class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-3.5 text-base font-semibold text-white bg-brandCobalt hover:bg-brandCobaltHover rounded-md transition-colors shadow-xs cursor-pointer"
-              >
-                Submit Inquiry
-              </button>
-
-              <!-- Inline Validation & Preview Feedback Box -->
-              <div id="formStatusBox" class="hidden mt-6 p-4 rounded-md border text-sm" role="status">
-                <p id="formStatusTitle" class="font-bold mb-1"></p>
-                <p id="formStatusMessage"></p>
-              </div>
-            </form>
-          </div>
-        </div>
-
       </div>
     </div>
   </section>
 
   <!-- Dark Navy Corporate Footer -->
-  <footer class="bg-brandNavy text-slate-400 py-12 border-t border-slate-800">
-    <div class="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
-      <div class="flex items-center gap-2.5">
-        <span class="w-2.5 h-2.5 bg-brandCobalt inline-block"></span>
-        <span>&copy; 2026 Authentic Services, LLC. All rights reserved.</span>
-      </div>
-      <div class="text-white font-semibold tracking-wide">
-        Stay genuine, stay authentic.
-      </div>
+  <footer>
+    <div class="container footer-inner">
+      <div>&copy; 2026 Authentic Services, LLC. All rights reserved.</div>
+      <div class="footer-mantra">Stay genuine, stay authentic.</div>
     </div>
   </footer>
 
-  <!-- Self-Contained JavaScript for Mobile Navigation & Form Validation -->
+  <!-- Self-Contained JavaScript for Mobile Navigation & FAQ Accordion -->
   <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      // 1. Mobile Hamburger Menu Logic
-      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-      const mobileMenu = document.getElementById('mobileMenu');
-      const hamburgerIcon = document.getElementById('hamburgerIcon');
-      const closeIcon = document.getElementById('closeIcon');
-      const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
 
-      function toggleMobileMenu(forceClose = false) {
-        const isCurrentlyOpen = !mobileMenu.classList.contains('hidden');
-        const shouldOpen = forceClose ? false : !isCurrentlyOpen;
-
-        if (shouldOpen) {
-          mobileMenu.classList.remove('hidden');
-          hamburgerIcon.classList.add('hidden');
-          closeIcon.classList.remove('hidden');
-          mobileMenuBtn.setAttribute('aria-expanded', 'true');
-        } else {
-          mobileMenu.classList.add('hidden');
-          hamburgerIcon.classList.remove('hidden');
-          closeIcon.classList.add('hidden');
-          mobileMenuBtn.setAttribute('aria-expanded', 'false');
-        }
-      }
-
-      if (mobileMenuBtn) {
-        mobileMenuBtn.addEventListener('click', () => toggleMobileMenu());
-      }
-
-      mobileNavLinks.forEach((link) => {
-        link.addEventListener('click', () => toggleMobileMenu(true));
+    if (menuToggle && navLinks) {
+      menuToggle.addEventListener('click', () => {
+        navLinks.classList.toggle('active');
       });
 
-      // 2. Client Intake Form Validation & Web3Forms Preview Handler
-      const intakeForm = document.getElementById('intakeForm');
-      const accessKeyField = document.getElementById('accessKeyField');
-      const formStatusBox = document.getElementById('formStatusBox');
-      const formStatusTitle = document.getElementById('formStatusTitle');
-      const formStatusMessage = document.getElementById('formStatusMessage');
-
-      const fields = {
-        name: {
-          input: document.getElementById('name'),
-          error: document.getElementById('nameError'),
-          validate: (val) => val.trim().length >= 2
-        },
-        company: {
-          input: document.getElementById('company'),
-          error: document.getElementById('companyError'),
-          validate: (val) => val.trim().length >= 2
-        },
-        email: {
-          input: document.getElementById('email'),
-          error: document.getElementById('emailError'),
-          validate: (val) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val.trim())
-        },
-        service: {
-          input: document.getElementById('service'),
-          error: document.getElementById('serviceError'),
-          validate: (val) => val.trim() !== ''
-        },
-        goals: {
-          input: document.getElementById('goals'),
-          error: document.getElementById('goalsError'),
-          validate: (val) => val.trim().length >= 10
-        }
-      };
-
-      // Clear individual field error states on input
-      Object.values(fields).forEach(({ input, error, validate }) => {
-        const eventName = input.tagName === 'SELECT' ? 'change' : 'input';
-        input.addEventListener(eventName, () => {
-          if (validate(input.value)) {
-            error.classList.add('hidden');
-            input.classList.remove('border-red-500');
-          }
+      navLinks.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          navLinks.classList.remove('active');
         });
       });
+    }
 
-      if (intakeForm) {
-        intakeForm.addEventListener('submit', (event) => {
-          try {
-            let isFormValid = true;
-
-            Object.values(fields).forEach(({ input, error, validate }) => {
-              if (!validate(input.value)) {
-                isFormValid = false;
-                error.classList.remove('hidden');
-                input.classList.add('border-red-500');
-              } else {
-                error.classList.add('hidden');
-                input.classList.remove('border-red-500');
-              }
-            });
-
-            if (!isFormValid) {
-              event.preventDefault();
-              formStatusBox.className = 'mt-6 p-4 rounded-md border border-red-200 bg-red-50 text-red-800 text-sm';
-              formStatusTitle.textContent = 'Please complete all required fields';
-              formStatusMessage.textContent = 'Check the highlighted inputs above before submitting your inquiry.';
-              return;
-            }
-
-            // Intercept submission in preview mode when placeholder Web3Forms key is still active
-            if (accessKeyField && accessKeyField.value === 'YOUR_ACCESS_KEY_HERE') {
-              event.preventDefault();
-              const clientName = fields.name.input.value.trim();
-              const clientCompany = fields.company.input.value.trim();
-              const selectedService = fields.service.input.value;
-
-              formStatusBox.className = 'mt-6 p-4 rounded-md border border-blue-200 bg-blue-50 text-brandNavy text-sm';
-              formStatusTitle.textContent = 'Inquiry Validated (Preview Mode)';
-              formStatusMessage.textContent = `Thank you, ${clientName} (${clientCompany}). Your request for "${selectedService}" passed validation. Replace "YOUR_ACCESS_KEY_HERE" in index.html with your Web3Forms key to receive live submissions via email.`;
-              intakeForm.reset();
-            }
-          } catch (err) {
-            console.error('Intake form validation error:', err);
-          }
-        });
-      }
+    document.querySelectorAll('.faq-question').forEach(button => {
+      button.addEventListener('click', () => {
+        const item = button.parentElement;
+        const icon = button.querySelector('.faq-icon');
+        item.classList.toggle('open');
+        icon.textContent = item.classList.contains('open') ? '−' : '+';
+      });
     });
   </script>
+
 </body>
 </html>
