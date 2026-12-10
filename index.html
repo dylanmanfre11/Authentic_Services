@@ -55,18 +55,130 @@
     }
 
     /* =========================================================
-       STICKY GLASS / NAVY NAVIGATION
+       CONTINUOUS CLIENT & BRAND IMAGE TICKER
        ========================================================= */
-    header {
-      background-color: rgba(15, 35, 66, 0.96);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+    .ticker-strip {
+      background-color: var(--deep-navy);
       color: var(--white);
-      position: sticky;
-      top: 0;
-      z-index: 1000;
       border-bottom: 2px solid var(--blue);
-      box-shadow: 0 6px 24px rgba(9, 22, 43, 0.18);
+      padding: 26px 0;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    .ticker-header {
+      text-align: center;
+      margin-bottom: 18px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #93C5FD;
+    }
+
+    .ticker-track {
+      display: flex;
+      width: max-content;
+      animation: tickerScroll 30s linear infinite;
+    }
+
+    .ticker-strip:hover .ticker-track {
+      animation-play-state: paused;
+    }
+
+    @keyframes tickerScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .ticker-group {
+      display: flex;
+      align-items: stretch;
+      gap: 22px;
+      padding-right: 22px;
+    }
+
+    .ticker-logo-card {
+      background-color: #0B0714;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-top: 3px solid var(--blue);
+      border-radius: 10px;
+      padding: 14px 20px;
+      width: 230px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: transform 0.25s var(--ease-out-expo), border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .ticker-logo-card:hover {
+      transform: translateY(-3px);
+      border-color: #60A5FA;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    .ticker-logo-frame {
+      width: 100%;
+      height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border-radius: 6px;
+    }
+
+    .ticker-logo-frame img {
+      max-width: 100%;
+      max-height: 82px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    .ticker-logo-caption {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #E2E8F0;
+      text-align: center;
+    }
+
+    /* Partner Slot Card (Replace with future client logos in images/) */
+    .ticker-slot-card {
+      background-color: rgba(255, 255, 255, 0.04);
+      border: 1px dashed rgba(147, 197, 253, 0.35);
+      border-radius: 10px;
+      padding: 14px 20px;
+      width: 230px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-align: center;
+    }
+
+    .ticker-slot-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: #60A5FA;
+    }
+
+    .ticker-slot-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--white);
+    }
+
+    .ticker-slot-sub {
+      font-size: 0.76rem;
+      color: #94A3B8;
     }
 
     .nav {
@@ -1682,72 +1794,72 @@
           <h1 class="hero-stagger-2">Turn everyday operations into <span class="text-accent">steady audience trust.</span></h1>
           <p class="hero-lead hero-stagger-3">Authentic Services, LLC partners with local businesses, event brands, and founders to build structured content engines—without generic templates or inflated vanity metrics.</p>
           <div class="hero-actions hero-stagger-4">
-            <button class="btn" data-target="contact">Start a Client Inquiry</button>
-            <button class="btn-outline" data-target="services">Explore Services</button>
-          </div>
-          <div class="hero-mantra-bar hero-stagger-4">
-            <span>Mantra:</span> "Stay genuine, stay authentic."
-          </div>
-        </div>
-
-        <!-- Interactive Brand Pulse Dashboard Card -->
-        <div class="pulse-card hero-card-enter" aria-label="Interactive Brand Pulse Preview">
-          <div class="pulse-header">
-            <div class="pulse-title-group">
-              <span class="eyebrow-dot"></span>
-              Brand Pulse System
-            </div>
-            <div class="pulse-live-badge">Interactive Preview</div>
-          </div>
-
-          <div class="pulse-mantra">"Stay genuine, stay authentic."</div>
-
-          <div class="pulse-pillar-tabs" role="tablist" aria-label="Preview content pillars">
-            <button class="pulse-tab active" data-pulse="capture">01. Capture</button>
-            <button class="pulse-tab" data-pulse="cadence">02. Cadence</button>
-            <button class="pulse-tab" data-pulse="trust">03. Trust</button>
-          </div>
-
-          <div class="pulse-output-box" id="pulseOutputBox">
-            <div class="pulse-output-tag" id="pulseTag">On-Site Production Pillar</div>
-            <div class="pulse-output-title" id="pulseTitle">Behind-the-Scenes Reels &amp; TikToks</div>
-            <div class="pulse-output-desc" id="pulseDesc">60–90 minute on-location shoots turn your real craft, staff, and daily operations into weeks of short-form video.</div>
-          </div>
-
-          <div class="pulse-progress-wrap">
-            <div class="pulse-progress-labels">
-              <span id="pulseStageLabel">System Stage 1 of 3: Raw Story Capture</span>
-              <span id="pulsePercent">33%</span>
-            </div>
-            <div class="pulse-progress-track">
-              <div class="pulse-progress-fill" id="pulseFill" style="width: 33%;"></div>
-            </div>
-          </div>
-        </div>
+    <!-- Continuous Client & Brand Image Ticker -->
+    <div class="ticker-strip" aria-label="Featured Clients and Brand Partners">
+      <div class="container">
+        <div class="ticker-header">Trusted By Local Brands &amp; Event Leaders</div>
       </div>
-    </section>
 
-    <!-- Continuous Capability Marquee -->
-    <div class="ticker-strip" aria-label="Core Capabilities Ticker">
       <div class="ticker-track">
+        <!-- PRIMARY TRACK GROUP (Keep Group 1 and Group 2 identical for seamless looping) -->
         <div class="ticker-group">
-          <span class="ticker-item"><span class="ticker-square"></span>Instagram Reels</span>
-          <span class="ticker-item"><span class="ticker-square"></span>TikTok Growth</span>
-          <span class="ticker-item"><span class="ticker-square"></span>On-Site Capture</span>
-          <span class="ticker-item"><span class="ticker-square"></span>Brand Storytelling</span>
-          <span class="ticker-item"><span class="ticker-square"></span>Monthly Analytics</span>
-          <span class="ticker-item"><span class="ticker-square"></span>Community Management</span>
-          <span class="ticker-item ticker-mantra"><span class="ticker-square"></span>Stay Genuine, Stay Authentic</span>
+          <!-- Featured Client 1: Magic Touch DJs -->
+          <div class="ticker-logo-card">
+            <div class="ticker-logo-frame">
+              <img src="images/mtdjs.png" alt="Magic Touch DJs Logo">
+            </div>
+            <div class="ticker-logo-caption">Magic Touch DJs</div>
+          </div>
+
+          <!-- TO ADD MORE LOGOS: Copy the ticker-logo-card block above, upload your file into images/, and update src="images/your-file.png" -->
+          <div class="ticker-slot-card">
+            <div class="ticker-slot-tag">Brand Partner</div>
+            <div class="ticker-slot-title">Your Brand Here</div>
+            <div class="ticker-slot-sub">Stay genuine, stay authentic.</div>
+          </div>
+
+          <!-- Featured Client 1 (Repeated for balanced visual rhythm) -->
+          <div class="ticker-logo-card">
+            <div class="ticker-logo-frame">
+              <img src="images/mtdjs.png" alt="Magic Touch DJs Logo">
+            </div>
+            <div class="ticker-logo-caption">Magic Touch DJs</div>
+          </div>
+
+          <div class="ticker-slot-card">
+            <div class="ticker-slot-tag">Client Spotlight</div>
+            <div class="ticker-slot-title">Local &amp; Event Brands</div>
+            <div class="ticker-slot-sub">Instagram &bull; TikTok &bull; Reels</div>
+          </div>
         </div>
-        <!-- Duplicate group for seamless infinite loop -->
+
+        <!-- DUPLICATE TRACK GROUP FOR SEAMLESS INFINITE SCROLL -->
         <div class="ticker-group" aria-hidden="true">
-          <span class="ticker-item"><span class="ticker-square"></span>Instagram Reels</span>
-          <span class="ticker-item"><span class="ticker-square"></span>TikTok Growth</span>
-          <span class="ticker-item"><span class="ticker-square"></span>On-Site Capture</span>
-          <span class="ticker-item"><span class="ticker-square"></span>Brand Storytelling</span>
-          <span class="ticker-item"><span class="ticker-square"></span>Monthly Analytics</span>
-          <span class="ticker-item"><span class="ticker-square"></span>Community Management</span>
-          <span class="ticker-item ticker-mantra"><span class="ticker-square"></span>Stay Genuine, Stay Authentic</span>
+          <div class="ticker-logo-card">
+            <div class="ticker-logo-frame">
+              <img src="images/mtdjs.png" alt="">
+            </div>
+            <div class="ticker-logo-caption">Magic Touch DJs</div>
+          </div>
+
+          <div class="ticker-slot-card">
+            <div class="ticker-slot-tag">Brand Partner</div>
+            <div class="ticker-slot-title">Your Brand Here</div>
+            <div class="ticker-slot-sub">Stay genuine, stay authentic.</div>
+          </div>
+
+          <div class="ticker-logo-card">
+            <div class="ticker-logo-frame">
+              <img src="images/mtdjs.png" alt="">
+            </div>
+            <div class="ticker-logo-caption">Magic Touch DJs</div>
+          </div>
+
+          <div class="ticker-slot-card">
+            <div class="ticker-slot-tag">Client Spotlight</div>
+            <div class="ticker-slot-title">Local &amp; Event Brands</div>
+            <div class="ticker-slot-sub">Instagram &bull; TikTok &bull; Reels</div>
+          </div>
         </div>
       </div>
     </div>
