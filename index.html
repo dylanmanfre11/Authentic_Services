@@ -55,130 +55,16 @@
     }
 
     /* =========================================================
-       CONTINUOUS CLIENT & BRAND IMAGE TICKER
+       STICKY NAVIGATION BAR
        ========================================================= */
-    .ticker-strip {
-      background-color: var(--deep-navy);
+    header {
+      background-color: rgba(15, 35, 66, 0.97);
+      backdrop-filter: blur(10px);
       color: var(--white);
-      border-bottom: 2px solid var(--blue);
-      padding: 26px 0;
-      overflow: hidden;
-      user-select: none;
-    }
-
-    .ticker-header {
-      text-align: center;
-      margin-bottom: 18px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: #93C5FD;
-    }
-
-    .ticker-track {
-      display: flex;
-      width: max-content;
-      animation: tickerScroll 30s linear infinite;
-    }
-
-    .ticker-strip:hover .ticker-track {
-      animation-play-state: paused;
-    }
-
-    @keyframes tickerScroll {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
-    }
-
-    .ticker-group {
-      display: flex;
-      align-items: stretch;
-      gap: 22px;
-      padding-right: 22px;
-    }
-
-    .ticker-logo-card {
-      background-color: #0B0714;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-top: 3px solid var(--blue);
-      border-radius: 10px;
-      padding: 14px 20px;
-      width: 230px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      transition: transform 0.25s var(--ease-out-expo), border-color 0.25s ease, box-shadow 0.25s ease;
-    }
-
-    .ticker-logo-card:hover {
-      transform: translateY(-3px);
-      border-color: #60A5FA;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
-    }
-
-    .ticker-logo-frame {
-      width: 100%;
-      height: 82px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      border-radius: 6px;
-    }
-
-    .ticker-logo-frame img {
-      max-width: 100%;
-      max-height: 82px;
-      width: auto;
-      height: auto;
-      object-fit: contain;
-      display: block;
-    }
-
-    .ticker-logo-caption {
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      color: #E2E8F0;
-      text-align: center;
-    }
-
-    /* Partner Slot Card (Replace with future client logos in images/) */
-    .ticker-slot-card {
-      background-color: rgba(255, 255, 255, 0.04);
-      border: 1px dashed rgba(147, 197, 253, 0.35);
-      border-radius: 10px;
-      padding: 14px 20px;
-      width: 230px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      text-align: center;
-    }
-
-    .ticker-slot-tag {
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.07em;
-      text-transform: uppercase;
-      color: #60A5FA;
-    }
-
-    .ticker-slot-title {
-      font-size: 0.92rem;
-      font-weight: 700;
-      color: var(--white);
-    }
-
-    .ticker-slot-sub {
-      font-size: 0.76rem;
-      color: #94A3B8;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 3px solid var(--blue);
     }
 
     .nav {
@@ -337,7 +223,6 @@
       }
     }
 
-    /* Scroll-triggered Reveal Utility */
     .reveal {
       opacity: 0;
       transform: translateY(24px);
@@ -448,11 +333,6 @@
       border-bottom: 1px solid var(--border-grey);
     }
 
-    .section-navy {
-      background-color: var(--deep-navy);
-      color: var(--white);
-    }
-
     .section-header {
       margin-bottom: 48px;
     }
@@ -475,12 +355,6 @@
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
       gap: 24px;
-    }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-      gap: 28px;
     }
 
     /* Sub-Page Banner */
@@ -531,7 +405,7 @@
       position: relative;
       background-color: var(--white);
       border-bottom: 1px solid var(--border-grey);
-      padding: 88px 0 92px;
+      padding: 84px 0 88px;
       overflow: hidden;
     }
 
@@ -567,25 +441,11 @@
       align-items: center;
     }
 
-    .hero-stagger-1 {
-      animation: heroSlideUp 0.65s var(--ease-out-expo) 0.05s both;
-    }
-
-    .hero-stagger-2 {
-      animation: heroSlideUp 0.65s var(--ease-out-expo) 0.14s both;
-    }
-
-    .hero-stagger-3 {
-      animation: heroSlideUp 0.65s var(--ease-out-expo) 0.22s both;
-    }
-
-    .hero-stagger-4 {
-      animation: heroSlideUp 0.65s var(--ease-out-expo) 0.30s both;
-    }
-
-    .hero-card-enter {
-      animation: heroCardPop 0.75s var(--ease-out-expo) 0.24s both;
-    }
+    .hero-stagger-1 { animation: heroSlideUp 0.65s var(--ease-out-expo) 0.05s both; }
+    .hero-stagger-2 { animation: heroSlideUp 0.65s var(--ease-out-expo) 0.14s both; }
+    .hero-stagger-3 { animation: heroSlideUp 0.65s var(--ease-out-expo) 0.22s both; }
+    .hero-stagger-4 { animation: heroSlideUp 0.65s var(--ease-out-expo) 0.30s both; }
+    .hero-card-enter { animation: heroCardPop 0.75s var(--ease-out-expo) 0.24s both; }
 
     @keyframes heroSlideUp {
       from { opacity: 0; transform: translateY(20px); }
@@ -772,28 +632,38 @@
 
     .pulse-progress-fill {
       height: 100%;
-      width: 100%;
+      width: 33%;
       background-color: #3B82F6;
       border-radius: 4px;
       transition: width 0.45s var(--ease-out-expo);
     }
 
     /* =========================================================
-       CONTINUOUS CAPABILITY TICKER / MARQUEE
+       CONTINUOUS CLIENT & BRAND IMAGE TICKER
        ========================================================= */
     .ticker-strip {
       background-color: var(--deep-navy);
       color: var(--white);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-      padding: 15px 0;
+      border-bottom: 2px solid var(--blue);
+      padding: 28px 0;
       overflow: hidden;
       user-select: none;
+    }
+
+    .ticker-header {
+      text-align: center;
+      margin-bottom: 20px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #93C5FD;
     }
 
     .ticker-track {
       display: flex;
       width: max-content;
-      animation: tickerScroll 32s linear infinite;
+      animation: tickerScroll 30s linear infinite;
     }
 
     .ticker-strip:hover .ticker-track {
@@ -807,37 +677,101 @@
 
     .ticker-group {
       display: flex;
-      align-items: center;
-      gap: 36px;
-      padding-right: 36px;
+      align-items: stretch;
+      gap: 22px;
+      padding-right: 22px;
     }
 
-    .ticker-item {
-      display: inline-flex;
+    .ticker-logo-card {
+      background-color: #0B0714;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-top: 3px solid var(--blue);
+      border-radius: 10px;
+      padding: 14px 20px;
+      width: 230px;
+      display: flex;
+      flex-direction: column;
       align-items: center;
+      justify-content: center;
       gap: 10px;
-      font-size: 0.86rem;
-      font-weight: 600;
-      letter-spacing: 0.04em;
+      transition: transform 0.25s var(--ease-out-expo), border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .ticker-logo-card:hover {
+      transform: translateY(-3px);
+      border-color: #60A5FA;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    .ticker-logo-frame {
+      width: 100%;
+      height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border-radius: 6px;
+    }
+
+    .ticker-logo-frame img {
+      max-width: 100%;
+      max-height: 82px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    .ticker-logo-caption {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
       color: #E2E8F0;
-      white-space: nowrap;
+      text-align: center;
     }
 
-    .ticker-square {
-      width: 7px;
-      height: 7px;
-      background-color: var(--blue);
-      display: inline-block;
+    .ticker-slot-card {
+      background-color: rgba(255, 255, 255, 0.04);
+      border: 1px dashed rgba(147, 197, 253, 0.35);
+      border-radius: 10px;
+      padding: 14px 20px;
+      width: 230px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-align: center;
+      transition: border-color 0.25s ease, background-color 0.25s ease;
     }
 
-    .ticker-mantra {
-      color: #93C5FD;
+    .ticker-slot-card:hover {
+      border-color: #60A5FA;
+      background-color: rgba(255, 255, 255, 0.07);
+    }
+
+    .ticker-slot-tag {
+      font-size: 0.72rem;
       font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: #60A5FA;
+    }
+
+    .ticker-slot-title {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--white);
+    }
+
+    .ticker-slot-sub {
+      font-size: 0.76rem;
+      color: #94A3B8;
     }
 
     /* =========================================================
-       WHAT WE BUILD CARDS (HOVER LIFT & BORDER ACCENT)
+       CORE SERVICES CARDS
        ========================================================= */
     .card {
       background-color: var(--white);
@@ -901,7 +835,7 @@
     }
 
     /* =========================================================
-       ANIMATED METRICS BAR (COUNT-UP ON SCROLL)
+       ANIMATED METRICS BAR
        ========================================================= */
     .metrics-grid {
       display: grid;
@@ -1075,84 +1009,6 @@
       left: 0;
     }
 
-    /* =========================================================
-       SMOOTH FAQ ACCORDION
-       ========================================================= */
-    .faq-list {
-      max-width: 820px;
-      display: grid;
-      gap: 14px;
-    }
-
-    .faq-item {
-      border: 1px solid var(--border-grey);
-      border-radius: 8px;
-      background-color: var(--white);
-      overflow: hidden;
-      transition: border-color 0.2s ease;
-    }
-
-    .faq-item.open {
-      border-color: var(--blue);
-    }
-
-    .faq-question {
-      width: 100%;
-      text-align: left;
-      background: none;
-      border: none;
-      padding: 20px 24px;
-      font-family: inherit;
-      font-size: 1.02rem;
-      font-weight: 600;
-      color: var(--navy);
-      cursor: pointer;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      transition: background-color 0.2s ease;
-    }
-
-    .faq-question:hover {
-      background-color: var(--light-grey);
-    }
-
-    .faq-icon {
-      color: var(--blue);
-      font-size: 1.35rem;
-      font-weight: 700;
-      line-height: 1;
-      transition: transform 0.28s var(--ease-out-expo);
-      flex-shrink: 0;
-    }
-
-    .faq-item.open .faq-icon {
-      transform: rotate(45deg);
-    }
-
-    .faq-answer-wrap {
-      display: grid;
-      grid-template-rows: 0fr;
-      transition: grid-template-rows 0.32s var(--ease-out-expo);
-    }
-
-    .faq-item.open .faq-answer-wrap {
-      grid-template-rows: 1fr;
-    }
-
-    .faq-answer-inner {
-      overflow: hidden;
-    }
-
-    .faq-answer-text {
-      padding: 0 24px 22px 24px;
-      color: var(--slate);
-      font-size: 0.96rem;
-      border-top: 1px solid var(--light-grey);
-      padding-top: 14px;
-    }
-
     /* Callout CTA Band */
     .cta-band {
       background-color: var(--navy);
@@ -1181,7 +1037,7 @@
     }
 
     /* =========================================================
-       SERVICES VIEW: PILLAR FILTER & TIERS
+       SERVICES VIEW: CATEGORY FILTER & DELIVERABLES
        ========================================================= */
     .filter-bar {
       display: inline-flex;
@@ -1285,60 +1141,8 @@
       left: 0;
     }
 
-    .tier-card {
-      background-color: var(--white);
-      border: 1px solid var(--border-grey);
-      border-radius: 10px;
-      padding: 32px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: transform 0.25s var(--ease-out-expo), box-shadow 0.25s ease;
-    }
-
-    .tier-card:hover {
-      transform: translateY(-4px);
-      box-shadow: var(--shadow-md);
-    }
-
-    .tier-card.featured {
-      border: 2px solid var(--blue);
-      box-shadow: var(--shadow-md);
-    }
-
-    .tier-badge {
-      display: inline-block;
-      background-color: var(--sky-soft);
-      color: var(--blue);
-      font-size: 0.76rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      padding: 4px 10px;
-      border-radius: 4px;
-      margin-bottom: 12px;
-    }
-
-    .tier-card h3 {
-      font-size: 1.35rem;
-      color: var(--navy);
-      margin-bottom: 6px;
-    }
-
-    .tier-subtitle {
-      font-size: 0.92rem;
-      color: var(--slate);
-      margin-bottom: 20px;
-      padding-bottom: 18px;
-      border-bottom: 1px solid var(--border-grey);
-    }
-
-    .tier-card .check-list {
-      margin-bottom: 28px;
-    }
-
     /* =========================================================
-       OUR PROCESS (INTERACTIVE 30-60-90 TIMELINE) VIEW
+       OUR PROCESS VIEW: 30-60-90 TIMELINE & FAQ ACCORDION
        ========================================================= */
     .timeline-selector {
       display: grid;
@@ -1451,33 +1255,80 @@
       margin-bottom: 14px;
     }
 
-    .principle-card {
-      background-color: var(--white);
+    /* Smooth FAQ Accordion */
+    .faq-list {
+      max-width: 820px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .faq-item {
       border: 1px solid var(--border-grey);
       border-radius: 8px;
-      padding: 30px;
+      background-color: var(--white);
+      overflow: hidden;
+      transition: border-color 0.2s ease;
     }
 
-    .principle-num {
-      display: inline-block;
-      background-color: var(--navy);
-      color: var(--white);
-      font-size: 0.8rem;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 4px;
-      margin-bottom: 14px;
+    .faq-item.open {
+      border-color: var(--blue);
     }
 
-    .principle-card h3 {
-      font-size: 1.2rem;
-      margin-bottom: 10px;
+    .faq-question {
+      width: 100%;
+      text-align: left;
+      background: none;
+      border: none;
+      padding: 20px 24px;
+      font-family: inherit;
+      font-size: 1.02rem;
+      font-weight: 600;
       color: var(--navy);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      transition: background-color 0.2s ease;
     }
 
-    .principle-card p {
+    .faq-question:hover {
+      background-color: var(--light-grey);
+    }
+
+    .faq-icon {
+      color: var(--blue);
+      font-size: 1.35rem;
+      font-weight: 700;
+      line-height: 1;
+      transition: transform 0.28s var(--ease-out-expo);
+      flex-shrink: 0;
+    }
+
+    .faq-item.open .faq-icon {
+      transform: rotate(45deg);
+    }
+
+    .faq-answer-wrap {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.32s var(--ease-out-expo);
+    }
+
+    .faq-item.open .faq-answer-wrap {
+      grid-template-rows: 1fr;
+    }
+
+    .faq-answer-inner {
+      overflow: hidden;
+    }
+
+    .faq-answer-text {
+      padding: 0 24px 22px 24px;
       color: var(--slate);
-      font-size: 0.95rem;
+      font-size: 0.96rem;
+      border-top: 1px solid var(--light-grey);
+      padding-top: 14px;
     }
 
     /* =========================================================
@@ -1560,7 +1411,6 @@
       font-weight: 600;
     }
 
-    /* Ready-to-Paste Google Form Wrapper */
     .google-form-wrapper {
       background-color: var(--white);
       border: 1px solid var(--border-grey);
@@ -1622,6 +1472,8 @@
       font-family: monospace;
       font-size: 0.84rem;
       color: var(--navy);
+      max-width: 100%;
+      overflow-x: auto;
     }
 
     /* =========================================================
@@ -1756,7 +1608,7 @@
 </head>
 <body>
 
-  <!-- Sticky Glass/Navy Top Navigation Bar -->
+  <!-- Sticky Top Navigation Bar -->
   <header>
     <div class="container nav">
       <a class="brand" data-target="home" role="button" tabindex="0">
@@ -1794,7 +1646,52 @@
           <h1 class="hero-stagger-2">Turn everyday operations into <span class="text-accent">steady audience trust.</span></h1>
           <p class="hero-lead hero-stagger-3">Authentic Services, LLC partners with local businesses, event brands, and founders to build structured content engines—without generic templates or inflated vanity metrics.</p>
           <div class="hero-actions hero-stagger-4">
-    <!-- Continuous Client & Brand Image Ticker -->
+            <button class="btn" data-target="contact">Start Client Inquiry</button>
+            <button class="btn-outline" data-target="services">Explore Services</button>
+          </div>
+          <div class="hero-mantra-bar hero-stagger-4">
+            <span>Core Mantra:</span> "Stay genuine, stay authentic."
+          </div>
+        </div>
+
+        <!-- Interactive Brand Pulse System Dashboard -->
+        <div class="pulse-card hero-card-enter">
+          <div class="pulse-header">
+            <div class="pulse-title-group">
+              <span class="eyebrow-dot" style="background-color: #60A5FA;"></span>
+              Brand Pulse System
+            </div>
+            <div class="pulse-live-badge">3-Pillar Engine</div>
+          </div>
+
+          <div class="pulse-mantra">"Stay genuine, stay authentic."</div>
+
+          <div class="pulse-pillar-tabs" role="tablist" aria-label="Brand Pulse System Pillars">
+            <button class="pulse-tab active" data-pulse="capture">01. Capture</button>
+            <button class="pulse-tab" data-pulse="cadence">02. Cadence</button>
+            <button class="pulse-tab" data-pulse="trust">03. Trust</button>
+          </div>
+
+          <div class="pulse-output-box" id="pulseOutputBox">
+            <div class="pulse-output-tag" id="pulseTag">On-Site Production Pillar</div>
+            <div class="pulse-output-title" id="pulseTitle">Behind-the-Scenes Reels &amp; TikToks</div>
+            <div class="pulse-output-desc" id="pulseDesc">60–90 minute on-location shoots turn your real craft, staff, and daily operations into weeks of short-form video.</div>
+          </div>
+
+          <div class="pulse-progress-wrap">
+            <div class="pulse-progress-labels">
+              <span id="pulseStageLabel">System Stage 1 of 3: Raw Story Capture</span>
+              <span id="pulsePercent">33%</span>
+            </div>
+            <div class="pulse-progress-track">
+              <div class="pulse-progress-fill" id="pulseFill"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Continuous Client & Brand Showcase Image Ticker -->
     <div class="ticker-strip" aria-label="Featured Clients and Brand Partners">
       <div class="container">
         <div class="ticker-header">Trusted By Local Brands &amp; Event Leaders</div>
@@ -1803,7 +1700,7 @@
       <div class="ticker-track">
         <!-- PRIMARY TRACK GROUP (Keep Group 1 and Group 2 identical for seamless looping) -->
         <div class="ticker-group">
-          <!-- Featured Client 1: Magic Touch DJs -->
+          <!-- Featured Client 1: Magic Touch DJs (Exact path: Images/mtdjs.png) -->
           <div class="ticker-logo-card">
             <div class="ticker-logo-frame">
               <img src="Images/mtdjs.png" alt="Magic Touch DJs Logo">
@@ -1811,25 +1708,26 @@
             <div class="ticker-logo-caption">Magic Touch DJs</div>
           </div>
 
-          <!-- TO ADD MORE LOGOS: Copy the ticker-logo-card block above, upload your file into images/, and update src="images/your-file.png" -->
+          <!-- Featured Partner Showcase: Big Blue BBQ -->
           <div class="ticker-slot-card">
-            <div class="ticker-slot-tag">Brand Partner</div>
-            <div class="ticker-slot-title">Your Brand Here</div>
-            <div class="ticker-slot-sub">Stay genuine, stay authentic.</div>
+            <div class="ticker-slot-tag">Hospitality &amp; Events</div>
+            <div class="ticker-slot-title">Big Blue BBQ</div>
+            <div class="ticker-slot-sub">Social Content &amp; Storytelling</div>
           </div>
 
           <!-- Featured Client 1 (Repeated for balanced visual rhythm) -->
           <div class="ticker-logo-card">
             <div class="ticker-logo-frame">
-              <img src="images/mtdjs.png" alt="Magic Touch DJs Logo">
+              <img src="Images/mtdjs.png" alt="Magic Touch DJs Logo">
             </div>
             <div class="ticker-logo-caption">Magic Touch DJs</div>
           </div>
 
+          <!-- Open Client Partner Slot -->
           <div class="ticker-slot-card">
-            <div class="ticker-slot-tag">Client Spotlight</div>
-            <div class="ticker-slot-title">Local &amp; Event Brands</div>
-            <div class="ticker-slot-sub">Instagram &bull; TikTok &bull; Reels</div>
+            <div class="ticker-slot-tag">Client Partner Slot</div>
+            <div class="ticker-slot-title">Your Brand Here</div>
+            <div class="ticker-slot-sub">Stay genuine, stay authentic.</div>
           </div>
         </div>
 
@@ -1837,38 +1735,38 @@
         <div class="ticker-group" aria-hidden="true">
           <div class="ticker-logo-card">
             <div class="ticker-logo-frame">
-              <img src="images/mtdjs.png" alt="">
+              <img src="Images/mtdjs.png" alt="">
             </div>
             <div class="ticker-logo-caption">Magic Touch DJs</div>
           </div>
 
           <div class="ticker-slot-card">
-            <div class="ticker-slot-tag">Brand Partner</div>
-            <div class="ticker-slot-title">Your Brand Here</div>
-            <div class="ticker-slot-sub">Stay genuine, stay authentic.</div>
+            <div class="ticker-slot-tag">Hospitality &amp; Events</div>
+            <div class="ticker-slot-title">Big Blue BBQ</div>
+            <div class="ticker-slot-sub">Social Content &amp; Storytelling</div>
           </div>
 
           <div class="ticker-logo-card">
             <div class="ticker-logo-frame">
-              <img src="images/mtdjs.png" alt="">
+              <img src="Images/mtdjs.png" alt="">
             </div>
             <div class="ticker-logo-caption">Magic Touch DJs</div>
           </div>
 
           <div class="ticker-slot-card">
-            <div class="ticker-slot-tag">Client Spotlight</div>
-            <div class="ticker-slot-title">Local &amp; Event Brands</div>
-            <div class="ticker-slot-sub">Instagram &bull; TikTok &bull; Reels</div>
+            <div class="ticker-slot-tag">Client Partner Slot</div>
+            <div class="ticker-slot-title">Your Brand Here</div>
+            <div class="ticker-slot-sub">Stay genuine, stay authentic.</div>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- What We Build Preview Grid -->
+    <!-- Core Services Preview Grid -->
     <section class="section">
       <div class="container">
         <div class="section-header reveal">
-          <h2>What We Build</h2>
+          <h2>Core Services</h2>
           <p>Focused, hands-on execution across the platforms where your customers actually pay attention.</p>
         </div>
 
@@ -1885,7 +1783,7 @@
           <div class="card reveal reveal-delay-2">
             <div>
               <div class="card-tag">02 / Production</div>
-              <h3>Short-Form Content Creation</h3>
+              <h3>Content Creation</h3>
               <p>On-location filming and editing for Instagram Reels, TikTok, and event coverage that highlight the real people and craft behind your brand.</p>
             </div>
             <button class="card-link" data-target="services">Explore Production &rarr;</button>
@@ -1903,7 +1801,7 @@
       </div>
     </section>
 
-    <!-- Animated Impact & Workflow Metrics Bar -->
+    <!-- Animated Metric Counters -->
     <section class="section section-grey">
       <div class="container">
         <div class="section-header reveal">
@@ -1913,27 +1811,27 @@
 
         <div class="metrics-grid">
           <div class="metric-box reveal reveal-delay-1">
-            <div class="metric-number" data-count-target="90" data-count-suffix=" Days">90 Days</div>
-            <div class="metric-label">30-60-90 Day Rollout</div>
-            <div class="metric-desc">Clear onboarding milestones from initial audit to repeatable growth.</div>
+            <div class="metric-number" data-count-target="90" data-count-suffix=" Days">0 Days</div>
+            <div class="metric-label">90 Days Roadmap</div>
+            <div class="metric-desc">Clear 30-60-90 day onboarding milestones from initial audit to repeatable growth.</div>
           </div>
 
           <div class="metric-box accent reveal reveal-delay-2">
-            <div class="metric-number" data-count-target="100" data-count-suffix="%">100%</div>
-            <div class="metric-label">Approval Before Posting</div>
+            <div class="metric-number" data-count-target="100" data-count-suffix="%">0%</div>
+            <div class="metric-label">100% Client Approval</div>
             <div class="metric-desc">You review every caption, edit, and calendar date before anything goes live.</div>
           </div>
 
           <div class="metric-box reveal reveal-delay-3">
-            <div class="metric-number" data-count-target="24" data-count-suffix=" Hrs">24 Hrs</div>
-            <div class="metric-label">Business-Day Response</div>
-            <div class="metric-desc">Direct communication and fast turnaround for shoots, edits, and inquiries.</div>
+            <div class="metric-number" data-count-target="24" data-count-suffix=" Hrs">0 Hrs</div>
+            <div class="metric-label">24 Hrs Response Time</div>
+            <div class="metric-desc">Direct communication and fast turnaround for shoots, edits, and client inquiries.</div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Interactive Before & After Content Shift Toggle -->
+    <!-- Interactive "Content Shift" Comparison Toggle -->
     <section class="section">
       <div class="container">
         <div class="shift-wrapper reveal">
@@ -1998,83 +1896,15 @@
       </div>
     </section>
 
-    <!-- Interactive FAQ Accordion -->
-    <section class="section section-grey">
-      <div class="container">
-        <div class="section-header reveal">
-          <h2>Frequently Asked Questions</h2>
-          <p>Answers to the most common questions about partnering with Authentic Services, LLC.</p>
-        </div>
-
-        <div class="faq-list reveal">
-          <div class="faq-item">
-            <button class="faq-question" type="button">
-              Which social media platforms do you manage?
-              <span class="faq-icon">+</span>
-            </button>
-            <div class="faq-answer-wrap">
-              <div class="faq-answer-inner">
-                <div class="faq-answer-text">
-                  We focus primarily on Instagram and TikTok for short-form video, Reels, and local community growth, with cross-posting support for Facebook and LinkedIn depending on where your customers spend time.
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="faq-item">
-            <button class="faq-question" type="button">
-              Do I get to approve posts and videos before they go live?
-              <span class="faq-icon">+</span>
-            </button>
-            <div class="faq-answer-wrap">
-              <div class="faq-answer-inner">
-                <div class="faq-answer-text">
-                  Yes. Every client receives a shared content calendar containing all drafts, edited videos, captions, and scheduled publish dates for review and approval before anything is published.
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="faq-item">
-            <button class="faq-question" type="button">
-              How do on-site content shoots work?
-              <span class="faq-icon">+</span>
-            </button>
-            <div class="faq-answer-wrap">
-              <div class="faq-answer-inner">
-                <div class="faq-answer-text">
-                  Before arriving on-site, we send a focused shot list tailored to your upcoming calendar. During a 60–90 minute session at your location or event, we capture vertical video clips and candid photos efficiently without disrupting your staff or customers.
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="faq-item">
-            <button class="faq-question" type="button">
-              How quickly can we get started after submitting an inquiry?
-              <span class="faq-icon">+</span>
-            </button>
-            <div class="faq-answer-wrap">
-              <div class="faq-answer-inner">
-                <div class="faq-answer-text">
-                  Once you submit the client inquiry form, we review your current social channels and follow up within one business day to schedule a brief discovery call. Most onboarding kickoffs begin within one week of agreement.
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- Bottom Call-to-Action Banner -->
-    <section class="section">
+    <section class="section section-grey">
       <div class="container">
         <div class="cta-band reveal">
           <div>
             <h2>Ready to build an authentic presence?</h2>
-            <p>Tell us about your current channels and goals. We will review your profiles and follow up within one business day.</p>
+            <p>Tell us about your current channels and goals. We will review your profiles and follow up within 24 hours.</p>
           </div>
-          <button class="btn" data-target="contact">Complete Client Inquiry</button>
+          <button class="btn" data-target="contact">Start Inquiry</button>
         </div>
       </div>
     </section>
@@ -2088,32 +1918,32 @@
       <div class="container">
         <div class="eyebrow"><span class="eyebrow-dot"></span>Services &amp; Deliverables</div>
         <h1>Practical social media execution tailored to your business.</h1>
-        <p>Whether you need full-service channel management or dedicated on-site video capture, every engagement is built around real brand storytelling.</p>
+        <p>Filter by capability below to inspect specific deliverables across Management, Production, Strategy, and Full-Service Retainers.</p>
       </div>
     </section>
 
     <section class="section">
       <div class="container">
         <div class="section-header">
-          <h2>Core Service Pillars</h2>
-          <p>Filter by capability below to inspect specific deliverables.</p>
+          <h2>Service Capabilities &amp; Retainers</h2>
+          <p>Select a category to view included deliverables.</p>
         </div>
 
-        <div class="filter-bar" role="tablist" aria-label="Filter service pillars">
-          <button class="filter-tab active" data-pillar="all">All Pillars (3)</button>
-          <button class="filter-tab" data-pillar="management">Social Media Management</button>
-          <button class="filter-tab" data-pillar="creation">Short-Form Creation</button>
-          <button class="filter-tab" data-pillar="storytelling">Brand Storytelling</button>
+        <div class="filter-bar" role="tablist" aria-label="Filter service categories">
+          <button class="filter-tab active" data-pillar="all">All Services (4)</button>
+          <button class="filter-tab" data-pillar="management">Management</button>
+          <button class="filter-tab" data-pillar="production">Production</button>
+          <button class="filter-tab" data-pillar="strategy">Strategy</button>
         </div>
 
-        <!-- Pillar 1 -->
+        <!-- 1. Social Media Management -->
         <div class="service-detail-card" data-pillar-card="management">
           <div class="service-detail-grid">
             <div>
-              <div class="card-tag">Pillar 01 / Management</div>
+              <div class="card-tag">Management</div>
               <h3>Social Media Management</h3>
               <p>We take day-to-day publishing off your plate while keeping your brand voice front and center. From planning seasonal campaigns to responding to comments, your channels stay active and intentional.</p>
-              <p>Ideal for owners and teams who know they need consistent social proof but lack the weekly hours to plan, write, and schedule posts.</p>
+              <p>Ideal for owners and teams who want consistent social proof without spending late nights writing captions and scheduling posts.</p>
             </div>
             <div class="deliverable-box">
               <h4>Included Deliverables</h4>
@@ -2128,14 +1958,14 @@
           </div>
         </div>
 
-        <!-- Pillar 2 -->
-        <div class="service-detail-card blue-border" data-pillar-card="creation">
+        <!-- 2. Content Creation -->
+        <div class="service-detail-card blue-border" data-pillar-card="production">
           <div class="service-detail-grid">
             <div>
-              <div class="card-tag">Pillar 02 / Production</div>
-              <h3>Short-Form Content Creation</h3>
+              <div class="card-tag">Production</div>
+              <h3>Content Creation</h3>
               <p>Audiences connect with real faces, real craft, and behind-the-scenes energy. We come on-site to capture vertical video and photography that documents what makes your business stand out.</p>
-              <p>Every shoot is planned around a shot list so we capture weeks of cohesive assets without disrupting your daily operations.</p>
+              <p>Every shoot is planned around a focused shot list so we capture weeks of cohesive assets without disrupting your daily operations.</p>
             </div>
             <div class="deliverable-box">
               <h4>Included Deliverables</h4>
@@ -2150,12 +1980,12 @@
           </div>
         </div>
 
-        <!-- Pillar 3 -->
-        <div class="service-detail-card" data-pillar-card="storytelling">
+        <!-- 3. Brand Storytelling -->
+        <div class="service-detail-card" data-pillar-card="strategy">
           <div class="service-detail-grid">
             <div>
-              <div class="card-tag">Pillar 03 / Positioning</div>
-              <h3>Brand Storytelling &amp; Positioning</h3>
+              <div class="card-tag">Strategy</div>
+              <h3>Brand Storytelling</h3>
               <p>Before scaling content volume, your foundation needs to be clear. We audit your existing profiles, sharpen your positioning, and establish repeatable content series that reflect your actual values.</p>
               <p>Guided by our core mantra—<em>"Stay genuine, stay authentic."</em>—we help you communicate clearly without sounding like a generic ad.</p>
             </div>
@@ -2171,64 +2001,27 @@
             </div>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- Engagement Tiers Overview -->
-    <section class="section section-grey">
-      <div class="container">
-        <div class="section-header">
-          <h2>Engagement Tiers Overview</h2>
-          <p>Transparent scope options tailored to your business stage—custom quotes provided after reviewing your channels.</p>
-        </div>
-
-        <div class="grid-3">
-          <div class="tier-card">
+        <!-- 4. Full-Service Retainers -->
+        <div class="service-detail-card blue-border" data-pillar-card="management">
+          <div class="service-detail-grid">
             <div>
-              <div class="tier-badge">Tier 01</div>
-              <h3>Foundation</h3>
-              <div class="tier-subtitle">For businesses establishing a consistent, credible social baseline.</div>
+              <div class="card-tag">Management + Production + Strategy</div>
+              <h3>Full-Service Retainers</h3>
+              <p>Our complete end-to-end partnership combining monthly on-site filming, full channel management, community engagement, and ongoing strategic optimization under one unified scope.</p>
+              <p>Built for active local brands and event leaders ready to turn social media into a reliable growth engine.</p>
+              <button class="btn" data-target="contact" style="margin-top: 8px;">Request Retainer Scope</button>
+            </div>
+            <div class="deliverable-box">
+              <h4>Included Deliverables</h4>
               <ul class="check-list">
-                <li>Profile audit &amp; bio optimization</li>
-                <li>12 curated posts per month (3/week)</li>
-                <li>Monthly content calendar for approval</li>
-                <li>Copywriting &amp; scheduled publishing</li>
-                <li>Monthly metric snapshot</li>
+                <li>Monthly on-site or event content capture sessions</li>
+                <li>Full weekly Reels, TikTok &amp; feed publishing cadence</li>
+                <li>Shared pre-approval calendar with 100% client sign-off</li>
+                <li>Active audience engagement &amp; local collaboration outreach</li>
+                <li>Monthly analytics review &amp; next-quarter strategy planning</li>
               </ul>
             </div>
-            <button class="btn-outline" data-target="contact">Request Foundation Scope</button>
-          </div>
-
-          <div class="tier-card featured">
-            <div>
-              <div class="tier-badge">Most Popular</div>
-              <h3>Growth Retainer</h3>
-              <div class="tier-subtitle">For active brands combining monthly on-site capture with steady publishing.</div>
-              <ul class="check-list">
-                <li>1 monthly on-site content capture session</li>
-                <li>20 posts per month including 8 Reels/TikToks</li>
-                <li>Instagram &amp; TikTok cross-channel management</li>
-                <li>Active community &amp; comment engagement</li>
-                <li>Monthly strategy &amp; analytics review</li>
-              </ul>
-            </div>
-            <button class="btn" data-target="contact">Request Growth Scope</button>
-          </div>
-
-          <div class="tier-card">
-            <div>
-              <div class="tier-badge">Tier 03</div>
-              <h3>Full-Service Retainer</h3>
-              <div class="tier-subtitle">For multi-event brands and businesses scaling high-frequency video.</div>
-              <ul class="check-list">
-                <li>2 monthly on-site or event capture sessions</li>
-                <li>Daily presence (28+ posts &amp; 14+ short-form videos)</li>
-                <li>Full campaign, launch &amp; giveaway management</li>
-                <li>Priority turnaround for event recaps</li>
-                <li>Bi-weekly strategy &amp; growth calls</li>
-              </ul>
-            </div>
-            <button class="btn-outline" data-target="contact">Request Full-Service Scope</button>
           </div>
         </div>
       </div>
@@ -2236,7 +2029,7 @@
   </main>
 
   <!-- =========================================================
-       VIEW 3: OUR PROCESS (INTERACTIVE 30-60-90 ROADMAP)
+       VIEW 3: OUR PROCESS (30-60-90 ROADMAP & FAQ ACCORDION)
        ========================================================= -->
   <main id="view-process" class="page-view">
     <section class="page-banner">
@@ -2249,20 +2042,25 @@
 
     <section class="section">
       <div class="container">
+        <div class="section-header">
+          <h2>30-60-90 Day Client Roadmap</h2>
+          <p>Click any phase button to view weekly deliverables and track rollout progression.</p>
+        </div>
+
         <!-- Interactive 30-60-90 Timeline Selector -->
         <div class="timeline-selector" role="tablist" aria-label="30-60-90 Day Roadmap Phases">
           <button class="timeline-step-btn active" data-phase="1">
-            <div class="step-kicker">Phase 01 / Days 1–30</div>
+            <div class="step-kicker">Days 1–30</div>
             <div class="step-name">Audit &amp; Foundation</div>
           </button>
 
           <button class="timeline-step-btn" data-phase="2">
-            <div class="step-kicker">Phase 02 / Days 31–60</div>
+            <div class="step-kicker">Days 31–60</div>
             <div class="step-name">Consistent Execution</div>
           </button>
 
           <button class="timeline-step-btn" data-phase="3">
-            <div class="step-kicker">Phase 03 / Days 61–90</div>
+            <div class="step-kicker">Days 61–90</div>
             <div class="step-name">Scale &amp; Optimize</div>
           </button>
         </div>
@@ -2336,31 +2134,69 @@
       </div>
     </section>
 
-    <!-- Core Operating Principles -->
+    <!-- Interactive FAQ Accordion -->
     <section class="section section-grey">
       <div class="container">
         <div class="section-header">
-          <h2>Why Authentic Services</h2>
-          <p>Three operating principles that guide every shoot, edit, and strategy call.</p>
+          <h2>Frequently Asked Questions</h2>
+          <p>Answers to the most common questions about partnering with Authentic Services, LLC.</p>
         </div>
 
-        <div class="grid-3">
-          <div class="principle-card">
-            <div class="principle-num">Principle 01</div>
-            <h3>Document, Don't Fabricate</h3>
-            <p>Audiences scroll past over-produced ads. Showing your real team, craft, and daily standards builds credibility faster than any script.</p>
+        <div class="faq-list">
+          <div class="faq-item">
+            <button class="faq-question" type="button">
+              Which social media platforms do you manage?
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer-wrap">
+              <div class="faq-answer-inner">
+                <div class="faq-answer-text">
+                  We focus primarily on Instagram and TikTok for short-form video, Reels, and local community growth, with cross-posting support for Facebook and LinkedIn depending on where your customers spend time.
+                </div>
+              </div>
+            </div>
           </div>
 
-          <div class="principle-card">
-            <div class="principle-num">Principle 02</div>
-            <h3>Consistency Beats Virality</h3>
-            <p>One viral spike means little without steady follow-through. Showing up reliably every week turns local viewers into repeat customers.</p>
+          <div class="faq-item">
+            <button class="faq-question" type="button">
+              Do I get to approve posts and videos before they go live?
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer-wrap">
+              <div class="faq-answer-inner">
+                <div class="faq-answer-text">
+                  Yes. Every client receives a shared content calendar containing all drafts, edited videos, captions, and scheduled publish dates for review and approval before anything is published.
+                </div>
+              </div>
+            </div>
           </div>
 
-          <div class="principle-card">
-            <div class="principle-num">Principle 03</div>
-            <h3>Full Client Transparency</h3>
-            <p>No locked accounts or surprise posts. You retain full ownership of your channels and approve every piece of content before it publishes.</p>
+          <div class="faq-item">
+            <button class="faq-question" type="button">
+              How do on-site content shoots work?
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer-wrap">
+              <div class="faq-answer-inner">
+                <div class="faq-answer-text">
+                  Before arriving on-site, we send a focused shot list tailored to your upcoming calendar. During a 60–90 minute session at your location or event, we capture vertical video clips and candid photos efficiently without disrupting your staff or customers.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" type="button">
+              How quickly can we get started after submitting an inquiry?
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer-wrap">
+              <div class="faq-answer-inner">
+                <div class="faq-answer-text">
+                  Once you submit the client inquiry form, we review your current social channels and follow up within 24 hours to schedule a brief discovery call. Most onboarding kickoffs begin within one week of agreement.
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -2375,7 +2211,7 @@
       <div class="container">
         <div class="eyebrow"><span class="eyebrow-dot"></span>Contact &amp; Client Intake</div>
         <h1>Start a conversation with Authentic Services, LLC.</h1>
-        <p>Complete the client inquiry form below and we will review your current channels before following up within one business day.</p>
+        <p>Complete the client inquiry form below and we will review your current channels before following up within 24 hours.</p>
       </div>
     </section>
 
@@ -2398,8 +2234,8 @@
             <div class="expect-step">
               <div class="expect-badge">2</div>
               <div>
-                <strong>1-Business-Day Follow-Up</strong>
-                <span>You will receive a direct email response within one business day to schedule a brief discovery call.</span>
+                <strong>24-Hour Direct Follow-Up</strong>
+                <span>You will receive a direct email response within 24 hours to schedule a brief discovery call.</span>
               </div>
             </div>
 
@@ -2407,7 +2243,7 @@
               <div class="expect-badge">3</div>
               <div>
                 <strong>Custom Scope &amp; Roadmap</strong>
-                <span>We recommend the exact tier and 30-60-90 day rollout best aligned with your goals and schedule.</span>
+                <span>We recommend the exact deliverables and 30-60-90 day rollout best aligned with your goals and schedule.</span>
               </div>
             </div>
           </div>
@@ -2417,7 +2253,7 @@
           </div>
         </div>
 
-        <!-- Right Side: Clean Google Form Embed Container -->
+        <!-- Right Side: Clean, Responsive Google Form Embed Container -->
         <div class="google-form-wrapper">
           <div class="google-form-top">
             <h3>Client Inquiry Form</h3>
@@ -2473,8 +2309,6 @@
         }
 
         window.scrollTo({ top: 0, behavior: 'smooth' });
-
-        // Re-trigger reveal observation on newly visible view
         triggerVisibleReveals();
       }
 
@@ -2488,7 +2322,7 @@
         });
       });
 
-      // Mobile Navigation Slide-Down Toggle
+      // Mobile Navigation Toggle
       if (menuToggle && navLinks) {
         menuToggle.addEventListener('click', () => {
           navLinks.classList.toggle('active');
@@ -2573,7 +2407,7 @@
         });
       });
 
-      // 5. Services Pillar Filter Tabs
+      // 5. Services Category Filter Tabs
       const filterTabs = document.querySelectorAll('.filter-tab');
       const pillarCards = document.querySelectorAll('[data-pillar-card]');
 
@@ -2633,7 +2467,6 @@
         function update(now) {
           const elapsed = now - startTime;
           const progress = Math.min(elapsed / duration, 1);
-          // Ease out cubic
           const eased = 1 - Math.pow(1 - progress, 3);
           const current = Math.round(eased * target);
           el.textContent = current + suffix;
