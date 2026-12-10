@@ -4,16 +4,24 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Authentic Services, LLC | Social Media &amp; Brand Storytelling</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
       --navy: #0f2342;
-      --navy-light: #1a365d;
+      --navy-mid: #16315c;
       --blue: #1d4ed8;
       --blue-hover: #1e40af;
+      --blue-soft: #eff6ff;
       --slate: #475569;
+      --slate-dark: #334155;
       --light-grey: #f4f6f9;
       --border-grey: #dce3ec;
       --white: #ffffff;
+      --success-bg: #ecfdf5;
+      --success-border: #a7f3d0;
+      --success-text: #065f46;
     }
 
     * {
@@ -27,135 +35,190 @@
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       color: var(--navy);
       background-color: var(--white);
       line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
     }
 
     .container {
-      max-width: 1120px;
+      max-width: 1140px;
       margin: 0 auto;
       padding: 0 24px;
     }
 
-    /* Sticky Dark Navy Header */
+    /* Sticky Top Navigation Bar */
     header {
       background-color: var(--navy);
       color: var(--white);
       position: sticky;
       top: 0;
-      z-index: 100;
+      z-index: 1000;
       border-bottom: 3px solid var(--blue);
+      box-shadow: 0 4px 20px rgba(15, 35, 66, 0.14);
     }
 
     .nav {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      height: 72px;
+      height: 76px;
     }
 
     .brand {
-      font-size: 1.15rem;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-      color: var(--white);
+      display: flex;
+      align-items: center;
+      gap: 12px;
       text-decoration: none;
+      color: var(--white);
+      cursor: pointer;
     }
 
-    .brand span {
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      background-color: var(--blue);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.95rem;
+      letter-spacing: 0.02em;
+      color: var(--white);
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+
+    .brand-text span {
       color: #93c5fd;
+      font-weight: 600;
     }
 
     .nav-links {
       display: flex;
-      gap: 28px;
+      gap: 8px;
       list-style: none;
       align-items: center;
     }
 
-    .nav-links a {
-      text-decoration: none;
-      color: #e2e8f0;
-      font-size: 0.95rem;
+    .nav-link {
+      background: transparent;
+      border: none;
+      color: #cbd5e1;
+      font-family: inherit;
+      font-size: 0.94rem;
       font-weight: 500;
-      transition: color 0.2s;
+      padding: 9px 15px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: color 0.2s, background-color 0.2s;
     }
 
-    .nav-links a:hover {
+    .nav-link:hover {
       color: var(--white);
+      background-color: rgba(255, 255, 255, 0.08);
+    }
+
+    .nav-link.active {
+      color: var(--white);
+      background-color: rgba(29, 78, 216, 0.35);
+      font-weight: 600;
     }
 
     .nav-cta {
       background-color: var(--blue);
-      color: var(--white) !important;
-      padding: 8px 16px;
-      border-radius: 5px;
-      font-weight: 600 !important;
+      color: var(--white);
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 600;
+      padding: 10px 18px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-left: 8px;
+      transition: background-color 0.2s;
     }
 
-    .nav-cta:hover {
+    .nav-cta:hover,
+    .nav-cta.active {
       background-color: var(--blue-hover);
     }
 
     .menu-toggle {
       display: none;
-      background: transparent;
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      border-radius: 5px;
-      padding: 7px 12px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 6px;
+      padding: 9px 14px;
       color: var(--white);
+      font-family: inherit;
       font-size: 0.9rem;
       font-weight: 600;
       cursor: pointer;
     }
 
-    /* Light Grey Split-Screen Hero Section */
-    .hero {
-      background-color: var(--light-grey);
-      border-bottom: 1px solid var(--border-grey);
-      padding: 80px 0;
+    /* Page View Management */
+    .page-view {
+      display: none;
+      animation: pageFadeIn 0.28s ease-out;
     }
 
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.35fr 1fr;
-      gap: 48px;
-      align-items: center;
+    .page-view.active {
+      display: block;
+    }
+
+    @keyframes pageFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Shared Page Sub-Header Banner */
+    .page-banner {
+      background-color: var(--light-grey);
+      border-bottom: 1px solid var(--border-grey);
+      padding: 64px 0 56px;
     }
 
     .eyebrow {
       display: inline-block;
       color: var(--blue);
       font-weight: 700;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
-      margin-bottom: 14px;
+      letter-spacing: 0.07em;
+      margin-bottom: 12px;
     }
 
-    .hero h1 {
-      font-size: clamp(2.1rem, 3.8vw, 3.1rem);
+    .page-banner h1 {
+      font-size: clamp(2rem, 3.6vw, 2.85rem);
       line-height: 1.15;
       color: var(--navy);
-      margin-bottom: 20px;
       font-weight: 800;
+      max-width: 760px;
+      margin-bottom: 16px;
+      letter-spacing: -0.02em;
     }
 
-    .hero p {
-      font-size: 1.1rem;
+    .page-banner p {
+      font-size: 1.08rem;
       color: var(--slate);
-      margin-bottom: 32px;
-      max-width: 560px;
+      max-width: 640px;
     }
 
-    .hero-actions {
-      display: flex;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-
+    /* Buttons */
     .btn {
       display: inline-block;
       background-color: var(--blue);
@@ -163,13 +226,20 @@
       padding: 14px 26px;
       border-radius: 6px;
       text-decoration: none;
+      font-family: inherit;
       font-weight: 600;
-      font-size: 0.98rem;
-      transition: background-color 0.2s;
+      font-size: 0.96rem;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.2s, transform 0.1s;
     }
 
     .btn:hover {
       background-color: var(--blue-hover);
+    }
+
+    .btn:active {
+      transform: translateY(1px);
     }
 
     .btn-outline {
@@ -180,55 +250,21 @@
       padding: 14px 26px;
       border-radius: 6px;
       text-decoration: none;
+      font-family: inherit;
       font-weight: 600;
-      font-size: 0.98rem;
-      transition: border-color 0.2s;
+      font-size: 0.96rem;
+      cursor: pointer;
+      transition: border-color 0.2s, background-color 0.2s;
     }
 
     .btn-outline:hover {
       border-color: var(--navy);
+      background-color: var(--light-grey);
     }
 
-    .hero-panel {
-      background-color: var(--navy);
-      color: var(--white);
-      padding: 36px;
-      border-radius: 8px;
-      border-top: 5px solid var(--blue);
-    }
-
-    .hero-panel .mantra {
-      font-size: 1.25rem;
-      font-weight: 700;
-      margin-bottom: 16px;
-      color: var(--white);
-    }
-
-    .hero-panel ul {
-      list-style: none;
-      display: grid;
-      gap: 14px;
-      border-top: 1px solid rgba(255, 255, 255, 0.15);
-      padding-top: 18px;
-    }
-
-    .hero-panel li {
-      font-size: 0.95rem;
-      color: #cbd5e1;
-      padding-left: 18px;
-      position: relative;
-    }
-
-    .hero-panel li::before {
-      content: "▪";
-      color: #60a5fa;
-      position: absolute;
-      left: 0;
-    }
-
-    /* Sections */
+    /* Sections & Grids */
     .section {
-      padding: 84px 0;
+      padding: 80px 0;
     }
 
     .section-grey {
@@ -242,28 +278,153 @@
     }
 
     .section-header h2 {
-      font-size: 2rem;
+      font-size: clamp(1.65rem, 2.8vw, 2.1rem);
       color: var(--navy);
+      font-weight: 700;
+      letter-spacing: -0.015em;
       margin-bottom: 10px;
     }
 
     .section-header p {
       color: var(--slate);
-      max-width: 600px;
-      font-size: 1.05rem;
+      max-width: 620px;
+      font-size: 1.04rem;
     }
 
     .grid-3 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
       gap: 24px;
     }
 
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 28px;
+    }
+
+    /* HOME VIEW: Split Hero */
+    .hero {
+      background-color: var(--light-grey);
+      border-bottom: 1px solid var(--border-grey);
+      padding: 84px 0;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.15rem, 4vw, 3.15rem);
+      line-height: 1.14;
+      color: var(--navy);
+      margin-bottom: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-lead {
+      font-size: 1.1rem;
+      color: var(--slate);
+      margin-bottom: 32px;
+      max-width: 560px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    /* Agency Snapshot Panel */
+    .snapshot-panel {
+      background-color: var(--navy);
+      color: var(--white);
+      padding: 36px;
+      border-radius: 10px;
+      border-top: 5px solid var(--blue);
+      box-shadow: 0 12px 30px rgba(15, 35, 66, 0.12);
+    }
+
+    .snapshot-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #93c5fd;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .snapshot-mantra {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 18px;
+      line-height: 1.3;
+    }
+
+    .snapshot-list {
+      list-style: none;
+      display: grid;
+      gap: 13px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      padding-top: 18px;
+      margin-bottom: 22px;
+    }
+
+    .snapshot-list li {
+      font-size: 0.94rem;
+      color: #e2e8f0;
+      padding-left: 18px;
+      position: relative;
+    }
+
+    .snapshot-list li::before {
+      content: "▪";
+      color: #60a5fa;
+      position: absolute;
+      left: 0;
+      top: 0;
+    }
+
+    .snapshot-meta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      background-color: rgba(255, 255, 255, 0.06);
+      padding: 14px 16px;
+      border-radius: 6px;
+    }
+
+    .snapshot-meta-item strong {
+      display: block;
+      font-size: 1.05rem;
+      color: var(--white);
+    }
+
+    .snapshot-meta-item span {
+      font-size: 0.8rem;
+      color: #94a3b8;
+    }
+
+    /* Cards */
     .card {
       background-color: var(--white);
       border: 1px solid var(--border-grey);
-      border-radius: 6px;
-      padding: 30px;
+      border-radius: 8px;
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .card:hover {
+      border-color: #b6c3d4;
+      box-shadow: 0 8px 24px rgba(15, 35, 66, 0.05);
     }
 
     .card-tag {
@@ -271,7 +432,7 @@
       font-size: 0.78rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.06em;
       color: var(--blue);
       margin-bottom: 10px;
     }
@@ -280,53 +441,301 @@
       font-size: 1.25rem;
       margin-bottom: 12px;
       color: var(--navy);
+      font-weight: 700;
     }
 
     .card p {
       color: var(--slate);
       font-size: 0.96rem;
+      margin-bottom: 20px;
     }
 
-    /* 30-60-90 Onboarding Cards */
-    .phase-card {
+    .card-link {
+      background: none;
+      border: none;
+      padding: 0;
+      color: var(--blue);
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.93rem;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .card-link:hover {
+      color: var(--blue-hover);
+      text-decoration: underline;
+    }
+
+    /* Outcomes Strip on Home */
+    .outcome-card {
       background-color: var(--white);
       border: 1px solid var(--border-grey);
-      border-left: 4px solid var(--navy);
-      border-radius: 6px;
+      border-top: 4px solid var(--navy);
+      border-radius: 8px;
       padding: 28px;
     }
 
-    .phase-card.active-blue {
+    .outcome-card.accent {
+      border-top-color: var(--blue);
+    }
+
+    .outcome-metric {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 6px;
+      letter-spacing: -0.02em;
+    }
+
+    .outcome-title {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--blue);
+      margin-bottom: 10px;
+    }
+
+    .outcome-card p {
+      color: var(--slate);
+      font-size: 0.94rem;
+    }
+
+    /* Callout CTA Band */
+    .cta-band {
+      background-color: var(--navy);
+      color: var(--white);
+      border-radius: 10px;
+      padding: 48px 44px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+
+    .cta-band h2 {
+      font-size: 1.75rem;
+      margin-bottom: 8px;
+      color: var(--white);
+    }
+
+    .cta-band p {
+      color: #cbd5e1;
+      max-width: 560px;
+      font-size: 1rem;
+    }
+
+    /* SERVICES VIEW: Detailed Breakdown + Interactive Tier Comparison */
+    .service-detail-card {
+      background-color: var(--white);
+      border: 1px solid var(--border-grey);
+      border-left: 5px solid var(--navy);
+      border-radius: 8px;
+      padding: 36px;
+      margin-bottom: 24px;
+    }
+
+    .service-detail-card.blue-border {
       border-left-color: var(--blue);
     }
 
-    .phase-label {
+    .service-detail-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .service-detail-card h3 {
+      font-size: 1.45rem;
+      color: var(--navy);
+      margin-bottom: 12px;
+    }
+
+    .service-detail-card p {
+      color: var(--slate);
+      font-size: 0.98rem;
+      margin-bottom: 16px;
+    }
+
+    .deliverable-box {
+      background-color: var(--light-grey);
+      border: 1px solid var(--border-grey);
+      border-radius: 6px;
+      padding: 22px 24px;
+    }
+
+    .deliverable-box h4 {
       font-size: 0.85rem;
-      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--navy);
+      margin-bottom: 12px;
+    }
+
+    .check-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+
+    .check-list li {
+      font-size: 0.93rem;
+      color: var(--slate-dark);
+      padding-left: 20px;
+      position: relative;
+    }
+
+    .check-list li::before {
+      content: "✓";
       color: var(--blue);
+      font-weight: 700;
+      position: absolute;
+      left: 0;
+    }
+
+    /* Interactive Tier Filter / Comparison */
+    .tier-controls {
+      display: inline-flex;
+      background-color: var(--white);
+      border: 1px solid var(--border-grey);
+      border-radius: 8px;
+      padding: 5px;
+      margin-bottom: 32px;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .tier-tab {
+      background: transparent;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--slate);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tier-tab.active {
+      background-color: var(--navy);
+      color: var(--white);
+    }
+
+    .tier-card {
+      background-color: var(--white);
+      border: 1px solid var(--border-grey);
+      border-radius: 8px;
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .tier-card.highlighted {
+      border: 2px solid var(--blue);
+      box-shadow: 0 12px 28px rgba(29, 78, 216, 0.1);
+      position: relative;
+    }
+
+    .tier-badge {
+      display: inline-block;
+      background-color: var(--blue-soft);
+      color: var(--blue);
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 4px 10px;
+      border-radius: 4px;
+      margin-bottom: 12px;
+    }
+
+    .tier-card h3 {
+      font-size: 1.35rem;
+      color: var(--navy);
       margin-bottom: 6px;
     }
 
+    .tier-subtitle {
+      font-size: 0.92rem;
+      color: var(--slate);
+      margin-bottom: 20px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border-grey);
+    }
+
+    .tier-card .check-list {
+      margin-bottom: 28px;
+    }
+
+    /* ROADMAP & APPROACH VIEW */
+    .phase-card {
+      background-color: var(--white);
+      border: 1px solid var(--border-grey);
+      border-top: 5px solid var(--navy);
+      border-radius: 8px;
+      padding: 32px;
+    }
+
+    .phase-card.active-blue {
+      border-top-color: var(--blue);
+    }
+
+    .phase-label {
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--blue);
+      margin-bottom: 8px;
+    }
+
     .phase-card h3 {
-      font-size: 1.2rem;
-      margin-bottom: 10px;
+      font-size: 1.3rem;
+      margin-bottom: 12px;
+      color: var(--navy);
     }
 
     .phase-card p {
       color: var(--slate);
       font-size: 0.95rem;
+      margin-bottom: 18px;
+    }
+
+    .philosophy-box {
+      background-color: var(--white);
+      border: 1px solid var(--border-grey);
+      border-left: 5px solid var(--blue);
+      border-radius: 8px;
+      padding: 36px;
+    }
+
+    .philosophy-box h3 {
+      font-size: 1.35rem;
+      margin-bottom: 12px;
+      color: var(--navy);
+    }
+
+    .philosophy-box p {
+      color: var(--slate);
+      font-size: 1rem;
+      max-width: 820px;
     }
 
     /* Interactive FAQ Accordion */
     .faq-list {
-      max-width: 780px;
+      max-width: 820px;
       display: grid;
       gap: 14px;
     }
 
     .faq-item {
       border: 1px solid var(--border-grey);
-      border-radius: 6px;
+      border-radius: 8px;
       background-color: var(--white);
       overflow: hidden;
     }
@@ -337,7 +746,8 @@
       background: none;
       border: none;
       padding: 20px 24px;
-      font-size: 1.05rem;
+      font-family: inherit;
+      font-size: 1.02rem;
       font-weight: 600;
       color: var(--navy);
       cursor: pointer;
@@ -353,32 +763,139 @@
 
     .faq-icon {
       color: var(--blue);
-      font-size: 1.3rem;
+      font-size: 1.35rem;
       font-weight: 700;
       line-height: 1;
+      flex-shrink: 0;
     }
 
     .faq-answer {
       display: none;
-      padding: 0 24px 20px 24px;
+      padding: 0 24px 22px 24px;
       color: var(--slate);
-      font-size: 0.97rem;
+      font-size: 0.96rem;
       border-top: 1px solid var(--light-grey);
     }
 
     .faq-item.open .faq-answer {
       display: block;
-      padding-top: 14px;
+      padding-top: 16px;
     }
 
-    /* Google Form Container */
-    .google-form-wrapper {
-      max-width: 760px;
+    /* CONTACT / CLIENT INTAKE VIEW */
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 36px;
+      align-items: start;
+    }
+
+    .form-card {
       background-color: var(--white);
       border: 1px solid var(--border-grey);
       border-top: 4px solid var(--navy);
       border-radius: 8px;
+      padding: 34px;
+    }
+
+    .form-card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 6px;
+      color: var(--navy);
+    }
+
+    .form-card > p {
+      color: var(--slate);
+      font-size: 0.94rem;
+      margin-bottom: 24px;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid var(--border-grey);
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--navy);
+      background-color: var(--white);
+      transition: border-color 0.2s;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--blue);
+    }
+
+    .checkbox-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .checkbox-option {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+      color: var(--slate-dark);
+      background-color: var(--light-grey);
+      padding: 10px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border-grey);
+      cursor: pointer;
+    }
+
+    .form-feedback {
+      display: none;
+      margin-top: 18px;
+      padding: 16px;
+      border-radius: 6px;
+      background-color: var(--success-bg);
+      border: 1px solid var(--success-border);
+      color: var(--success-text);
+      font-size: 0.93rem;
+    }
+
+    .form-feedback.visible {
+      display: block;
+    }
+
+    /* Google Form Embed Container */
+    .google-form-wrapper {
+      background-color: var(--white);
+      border: 1px solid var(--border-grey);
+      border-top: 4px solid var(--blue);
+      border-radius: 8px;
       overflow: hidden;
+    }
+
+    .google-form-header {
+      padding: 24px 28px 0;
+    }
+
+    .google-form-header h3 {
+      font-size: 1.2rem;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .google-form-header p {
+      font-size: 0.92rem;
+      color: var(--slate);
     }
 
     .google-form-wrapper iframe {
@@ -388,33 +905,44 @@
     }
 
     .form-placeholder {
-      padding: 44px 28px;
+      padding: 36px 24px;
       text-align: center;
       background-color: var(--light-grey);
       border: 2px dashed #cbd5e1;
-      margin: 24px;
+      margin: 22px 28px 28px;
       border-radius: 6px;
     }
 
-    .form-placeholder h3 {
-      font-size: 1.15rem;
+    .form-placeholder h4 {
+      font-size: 1.05rem;
       margin-bottom: 8px;
       color: var(--navy);
     }
 
     .form-placeholder p {
       color: var(--slate);
-      font-size: 0.95rem;
-      max-width: 480px;
-      margin: 0 auto;
+      font-size: 0.9rem;
+      margin-bottom: 12px;
     }
 
-    /* Footer */
+    .code-pill {
+      display: inline-block;
+      background-color: var(--white);
+      border: 1px solid var(--border-grey);
+      padding: 6px 10px;
+      border-radius: 4px;
+      font-family: monospace;
+      font-size: 0.82rem;
+      color: var(--navy);
+    }
+
+    /* Shared Dark Navy Footer */
     footer {
       background-color: var(--navy);
       color: #94a3b8;
-      padding: 40px 0;
-      font-size: 0.9rem;
+      padding: 44px 0;
+      font-size: 0.92rem;
+      border-top: 3px solid var(--blue);
     }
 
     .footer-inner {
@@ -422,22 +950,46 @@
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 16px;
+      gap: 20px;
+    }
+
+    .footer-nav {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .footer-nav button {
+      background: none;
+      border: none;
+      color: #cbd5e1;
+      font-family: inherit;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .footer-nav button:hover {
+      color: var(--white);
+      text-decoration: underline;
     }
 
     .footer-mantra {
       color: var(--white);
-      font-weight: 600;
+      font-weight: 700;
+      letter-spacing: 0.01em;
     }
 
-    @media (max-width: 820px) {
-      .hero-grid {
+    /* Responsive Adjustments */
+    @media (max-width: 880px) {
+      .hero-grid,
+      .service-detail-grid,
+      .contact-layout {
         grid-template-columns: 1fr;
         gap: 32px;
       }
     }
 
-    @media (max-width: 640px) {
+    @media (max-width: 680px) {
       .menu-toggle {
         display: block;
       }
@@ -445,211 +997,626 @@
       .nav-links {
         display: none;
         flex-direction: column;
-        align-items: flex-start;
+        align-items: stretch;
         position: absolute;
-        top: 72px;
+        top: 76px;
         left: 0;
         right: 0;
         background-color: var(--navy);
-        border-bottom: 2px solid var(--blue);
-        padding: 20px 24px;
-        gap: 16px;
+        border-bottom: 3px solid var(--blue);
+        padding: 18px 24px 24px;
+        gap: 8px;
       }
 
       .nav-links.active {
         display: flex;
       }
 
-      .hero {
+      .nav-link {
+        text-align: left;
+        padding: 12px 14px;
+      }
+
+      .nav-cta {
+        margin-left: 0;
+        margin-top: 6px;
+        text-align: center;
+      }
+
+      .checkbox-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero,
+      .section {
         padding: 56px 0;
       }
 
-      .section {
-        padding: 60px 0;
+      .cta-band {
+        padding: 32px 24px;
       }
     }
   </style>
 </head>
 <body>
 
-  <!-- Sticky Dark Navy Header -->
+  <!-- Shared Sticky Top Navigation Bar -->
   <header>
     <div class="container nav">
-      <a href="#" class="brand">Authentic Services<span>, LLC</span></a>
+      <a class="brand" data-target="home" role="button" tabindex="0">
+        <div class="brand-mark">AS</div>
+        <div class="brand-text">Authentic Services<span>, LLC</span></div>
+      </a>
+
       <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">Menu</button>
+
       <ul class="nav-links" id="navLinks">
-        <li><a href="#services">Services</a></li>
-        <li><a href="#onboarding">30-60-90 Roadmap</a></li>
-        <li><a href="#faq">FAQ</a></li>
-        <li><a href="#contact" class="nav-cta">Start Inquiry</a></li>
+        <li><button class="nav-link active" data-target="home">Home</button></li>
+        <li><button class="nav-link" data-target="services">Services</button></li>
+        <li><button class="nav-link" data-target="roadmap">Roadmap &amp; Approach</button></li>
+        <li><button class="nav-cta" data-target="contact">Contact</button></li>
       </ul>
     </div>
   </header>
 
-  <!-- Split-Screen Hero Section -->
-  <section class="hero">
-    <div class="container hero-grid">
-      <div>
-        <div class="eyebrow">Social Media &amp; Brand Storytelling</div>
-        <h1>Turn real operations into steady audience trust.</h1>
-        <p>Authentic Services, LLC partners with local businesses, event brands, and founders to build structured content engines without the fluff.</p>
-        <div class="hero-actions">
-          <a href="#contact" class="btn">Book a Discovery Call</a>
-          <a href="#onboarding" class="btn-outline">See Our Process</a>
-        </div>
-      </div>
-
-      <div class="hero-panel">
-        <div class="mantra">"Stay genuine, stay authentic."</div>
-        <ul>
-          <li>Custom Instagram &amp; TikTok content calendars</li>
-          <li>On-site photo and short-form video capture</li>
-          <li>Clear monthly metric reporting and strategy</li>
-          <li>Structured 30-60-90 day client onboarding</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- Core Services Section -->
-  <section id="services" class="section">
-    <div class="container">
-      <div class="section-header">
-        <h2>Core Services</h2>
-        <p>Practical, hands-on execution built around measurable business outcomes.</p>
-      </div>
-      <div class="grid-3">
-        <div class="card">
-          <div class="card-tag">01 / Management</div>
-          <h3>Social Media Management</h3>
-          <p>Full-service channel management including content calendars, copywriting, scheduling, community engagement, and monthly performance reviews.</p>
-        </div>
-        <div class="card">
-          <div class="card-tag">02 / Production</div>
-          <h3>Content Creation</h3>
-          <p>On-location filming and editing for Reels, TikToks, and event coverage that highlight the real people and craft behind your brand.</p>
-        </div>
-        <div class="card">
-          <div class="card-tag">03 / Positioning</div>
-          <h3>Brand Storytelling</h3>
-          <p>Profile revamps, messaging frameworks, and repeatable content pillars so every post reinforces who you are and why clients choose you.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 30-60-90 Day Client Roadmap Section -->
-  <section id="onboarding" class="section section-grey">
-    <div class="container">
-      <div class="section-header">
-        <h2>30-60-90 Day Client Roadmap</h2>
-        <p>Every engagement follows a clear rollout so you always know what is happening next.</p>
-      </div>
-      <div class="grid-3">
-        <div class="phase-card">
-          <div class="phase-label">Days 1–30</div>
-          <h3>Audit &amp; Foundation</h3>
-          <p>Account audit, profile optimization, voice alignment, and building your initial monthly content calendar for approval.</p>
-        </div>
-        <div class="phase-card active-blue">
-          <div class="phase-label">Days 31–60</div>
-          <h3>Consistent Execution</h3>
-          <p>On-site capture sessions, weekly publishing cadence, active audience engagement, and first-month data review.</p>
-        </div>
-        <div class="phase-card">
-          <div class="phase-label">Days 61–90</div>
-          <h3>Scale &amp; Optimize</h3>
-          <p>Doubling down on top-performing formats, launching targeted campaigns or giveaways, and mapping next-quarter growth.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Interactive FAQ Accordion Section -->
-  <section id="faq" class="section">
-    <div class="container">
-      <div class="section-header">
-        <h2>Common Questions</h2>
-        <p>Click any question below to see how we work.</p>
-      </div>
-
-      <div class="faq-list">
-        <div class="faq-item">
-          <button class="faq-question" type="button">
-            Which social platforms do you manage?
-            <span class="faq-icon">+</span>
-          </button>
-          <div class="faq-answer">
-            We focus primarily on Instagram and TikTok for short-form video and community growth, with cross-posting support for Facebook and LinkedIn depending on where your customers spend time.
+  <!-- =========================================================
+       PAGE VIEW 1: HOME
+       ========================================================= -->
+  <main id="view-home" class="page-view active">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Social Media &amp; Brand Storytelling Agency</div>
+          <h1>Turn real operations into steady audience trust.</h1>
+          <p class="hero-lead">Authentic Services, LLC partners with local businesses, event brands, and founders to build structured content engines without generic templates or inflated vanity metrics.</p>
+          <div class="hero-actions">
+            <button class="btn" data-target="contact">Start a Client Inquiry</button>
+            <button class="btn-outline" data-target="services">Explore Services</button>
           </div>
         </div>
 
-        <div class="faq-item">
-          <button class="faq-question" type="button">
-            Do I get to approve posts before they go live?
-            <span class="faq-icon">+</span>
-          </button>
-          <div class="faq-answer">
-            Yes. Every client receives a shared content calendar with drafts, captions, and scheduled dates to review and approve before anything is published.
+        <div class="snapshot-panel">
+          <div class="snapshot-label">Agency Snapshot</div>
+          <div class="snapshot-mantra">"Stay genuine, stay authentic."</div>
+          <ul class="snapshot-list">
+            <li>Dedicated Instagram &amp; TikTok content calendars</li>
+            <li>On-site short-form video and photo capture</li>
+            <li>Structured 30-60-90 day client onboarding</li>
+            <li>Transparent monthly metric &amp; growth reporting</li>
+          </ul>
+          <div class="snapshot-meta">
+            <div class="snapshot-meta-item">
+              <strong>100% Custom</strong>
+              <span>Zero recycled templates</span>
+            </div>
+            <div class="snapshot-meta-item">
+              <strong>1 Business Day</strong>
+              <span>Inquiry response time</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Core Services</h2>
+          <p>Focused, hands-on execution across the channels where your customers pay attention.</p>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <div>
+              <div class="card-tag">01 / Management</div>
+              <h3>Social Media Management</h3>
+              <p>Complete channel management including monthly content calendars, copywriting, scheduling, community engagement, and clear metric reviews.</p>
+            </div>
+            <button class="card-link" data-target="services">View Management Scope</button>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-tag">02 / Production</div>
+              <h3>Short-Form Content Creation</h3>
+              <p>On-location filming and editing for Instagram Reels, TikTok, and event coverage that highlight the real people and craft behind your brand.</p>
+            </div>
+            <button class="card-link" data-target="services">View Production Scope</button>
+          </div>
+
+          <div class="card">
+            <div>
+              <div class="card-tag">03 / Strategy</div>
+              <h3>Brand Storytelling &amp; Strategy</h3>
+              <p>Profile optimization, messaging frameworks, and repeatable content pillars so every post reinforces who you are and why clients choose you.</p>
+            </div>
+            <button class="card-link" data-target="services">View Strategy Scope</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-grey">
+      <div class="container">
+        <div class="section-header">
+          <h2>Client Outcomes Focus</h2>
+          <p>We measure success by consistent presence, qualified local reach, and real customer action.</p>
+        </div>
+
+        <div class="grid-3">
+          <div class="outcome-card">
+            <div class="outcome-metric">Consistent Cadence</div>
+            <div class="outcome-title">Never Go Dark Again</div>
+            <p>Weekly publishing workflows keep your storefront, hospitality venue, or service brand active even during your busiest operational weeks.</p>
+          </div>
+
+          <div class="outcome-card accent">
+            <div class="outcome-metric">Local &amp; Event Reach</div>
+            <div class="outcome-title">Built for Real Communities</div>
+            <p>Short-form storytelling designed to turn local viewers into foot traffic, event attendees, and repeat word-of-mouth advocates.</p>
+          </div>
+
+          <div class="outcome-card">
+            <div class="outcome-metric">Full Approval Control</div>
+            <div class="outcome-title">Your Voice, Protected</div>
+            <p>Every caption, graphic, and video edit goes through your shared approval calendar before publishing so nothing feels off-brand.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="cta-band">
+          <div>
+            <h2>Ready to build an authentic presence?</h2>
+            <p>Tell us about your current channels and goals. We will review your profiles and follow up within one business day.</p>
+          </div>
+          <button class="btn" data-target="contact">Complete Client Inquiry</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       PAGE VIEW 2: SERVICES
+       ========================================================= -->
+  <main id="view-services" class="page-view">
+    <section class="page-banner">
+      <div class="container">
+        <div class="eyebrow">Services &amp; Packages</div>
+        <h1>Practical social media execution tailored to your business.</h1>
+        <p>Whether you need full-service channel management or dedicated on-site video capture, every engagement is built around real brand storytelling.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Detailed Service Breakdown</h2>
+          <p>Explore what goes into each core pillar of Authentic Services, LLC.</p>
+        </div>
+
+        <!-- Pillar 1 -->
+        <div class="service-detail-card">
+          <div class="service-detail-grid">
+            <div>
+              <div class="card-tag">Pillar 01</div>
+              <h3>Social Media Management</h3>
+              <p>We take day-to-day publishing off your plate while keeping your brand voice front and center. From planning seasonal campaigns to responding to comments, your channels stay active and intentional.</p>
+              <p>Ideal for owners and teams who know they need consistent social proof but lack the weekly hours to plan, write, and schedule posts.</p>
+            </div>
+            <div class="deliverable-box">
+              <h4>Included Deliverables</h4>
+              <ul class="check-list">
+                <li>Monthly content calendar &amp; creative direction</li>
+                <li>Platform-specific copywriting &amp; hashtag strategy</li>
+                <li>Scheduled publishing across Instagram, TikTok &amp; Facebook</li>
+                <li>Proactive comment &amp; DM community monitoring</li>
+                <li>Monthly performance summary &amp; next-month adjustments</li>
+              </ul>
+            </div>
           </div>
         </div>
 
-        <div class="faq-item">
-          <button class="faq-question" type="button">
-            How do we get started?
-            <span class="faq-icon">+</span>
-          </button>
-          <div class="faq-answer">
-            Fill out the client inquiry form below with your current handles and goals. We will review your channels and follow up within one business day to schedule an intro call.
+        <!-- Pillar 2 -->
+        <div class="service-detail-card blue-border">
+          <div class="service-detail-grid">
+            <div>
+              <div class="card-tag">Pillar 02</div>
+              <h3>Short-Form Content Creation (Reels &amp; TikTok)</h3>
+              <p>Audiences connect with real faces, real craft, and behind-the-scenes energy. We come on-site to capture vertical video and photography that documents what makes your business stand out.</p>
+              <p>Every shoot is planned around a shot list so we capture weeks of cohesive assets without disrupting your daily operations.</p>
+            </div>
+            <div class="deliverable-box">
+              <h4>Included Deliverables</h4>
+              <ul class="check-list">
+                <li>Pre-shoot concept &amp; shot-list planning</li>
+                <li>On-location vertical video &amp; candid photo capture</li>
+                <li>Paced short-form editing, captions &amp; audio selection</li>
+                <li>Event coverage &amp; launch-day recap reels</li>
+                <li>Organized shared media library for your team</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pillar 3 -->
+        <div class="service-detail-card">
+          <div class="service-detail-grid">
+            <div>
+              <div class="card-tag">Pillar 03</div>
+              <h3>Brand Storytelling &amp; Strategy</h3>
+              <p>Before scaling content volume, your foundation needs to be clear. We audit your existing profiles, sharpen your positioning, and establish repeatable content pillars that reflect your actual values.</p>
+              <p>Guided by our core mantra—<em>"Stay genuine, stay authentic."</em>—we help you communicate clearly without sounding like a generic ad.</p>
+            </div>
+            <div class="deliverable-box">
+              <h4>Included Deliverables</h4>
+              <ul class="check-list">
+                <li>Full social profile &amp; bio conversion audit</li>
+                <li>3–4 repeatable content pillars tailored to your audience</li>
+                <li>Brand voice &amp; visual consistency guidelines</li>
+                <li>Campaign &amp; local partnership rollout blueprints</li>
+                <li>90-day growth &amp; content roadmap</li>
+              </ul>
+            </div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Start an Inquiry Section with Google Form Embed Container -->
-  <section id="contact" class="section section-grey">
-    <div class="container">
-      <div class="section-header">
-        <h2>Start an Inquiry</h2>
-        <p>Share a few details about your business and what you want to accomplish.</p>
-      </div>
+    <!-- Interactive Service Tier Comparison -->
+    <section class="section section-grey">
+      <div class="container">
+        <div class="section-header">
+          <h2>Compare Engagement Tiers</h2>
+          <p>Filter by business stage to highlight the engagement structure best suited for your goals.</p>
+        </div>
 
-      <div class="google-form-wrapper">
-        <!-- PASTE YOUR GOOGLE FORM <iframe ...></iframe> CODE BELOW AND DELETE THE PLACEHOLDER DIV -->
-        <div class="form-placeholder">
-          <h3>Google Form Embed Ready</h3>
-          <p>Replace this box with your copied Google Form <code>&lt;iframe&gt;</code> code and set <code>width="100%"</code>.</p>
+        <div class="tier-controls" role="tablist" aria-label="Filter service tiers">
+          <button class="tier-tab active" data-tier="all">Show All Tiers</button>
+          <button class="tier-tab" data-tier="foundation">Foundation</button>
+          <button class="tier-tab" data-tier="growth">Growth Retainer</button>
+          <button class="tier-tab" data-tier="full">Full-Service Partner</button>
+        </div>
+
+        <div class="grid-3">
+          <div class="tier-card" data-tier-card="foundation">
+            <div>
+              <div class="tier-badge">Tier 01</div>
+              <h3>Foundation</h3>
+              <div class="tier-subtitle">For businesses establishing a consistent, credible social baseline.</div>
+              <ul class="check-list">
+                <li>Profile audit &amp; bio optimization</li>
+                <li>12 curated posts per month (3/week)</li>
+                <li>Monthly content calendar for approval</li>
+                <li>Copywriting &amp; scheduled publishing</li>
+                <li>Monthly metric snapshot</li>
+              </ul>
+            </div>
+            <button class="btn-outline" data-target="contact">Inquire About Foundation</button>
+          </div>
+
+          <div class="tier-card highlighted" data-tier-card="growth">
+            <div>
+              <div class="tier-badge">Most Popular</div>
+              <h3>Growth Retainer</h3>
+              <div class="tier-subtitle">For active brands combining monthly on-site capture with steady publishing.</div>
+              <ul class="check-list">
+                <li>1 monthly on-site content capture session</li>
+                <li>20 posts per month including 8 Reels/TikToks</li>
+                <li>Instagram &amp; TikTok cross-channel management</li>
+                <li>Active community &amp; comment engagement</li>
+                <li>Monthly strategy &amp; analytics review</li>
+              </ul>
+            </div>
+            <button class="btn" data-target="contact">Inquire About Growth</button>
+          </div>
+
+          <div class="tier-card" data-tier-card="full">
+            <div>
+              <div class="tier-badge">Tier 03</div>
+              <h3>Full-Service Partner</h3>
+              <div class="tier-subtitle">For multi-event brands and businesses scaling high-frequency video.</div>
+              <ul class="check-list">
+                <li>2 monthly on-site or event capture sessions</li>
+                <li>Daily presence (28+ posts &amp; 14+ short-form videos)</li>
+                <li>Full campaign, launch &amp; giveaway management</li>
+                <li>Priority turnaround for event recaps</li>
+                <li>Bi-weekly strategy &amp; growth calls</li>
+              </ul>
+            </div>
+            <button class="btn-outline" data-target="contact">Inquire About Full-Service</button>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
-  <!-- Dark Navy Corporate Footer -->
+  <!-- =========================================================
+       PAGE VIEW 3: ROADMAP & APPROACH
+       ========================================================= -->
+  <main id="view-roadmap" class="page-view">
+    <section class="page-banner">
+      <div class="container">
+        <div class="eyebrow">Roadmap &amp; Approach</div>
+        <h1>A clear 30-60-90 day rollout from day one.</h1>
+        <p>No guesswork or vague timelines. Every client onboarding follows a structured three-phase process built for clarity and momentum.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>30-60-90 Day Client Onboarding Roadmap</h2>
+          <p>How we move from initial audit to repeatable, data-backed storytelling.</p>
+        </div>
+
+        <div class="grid-3">
+          <div class="phase-card">
+            <div class="phase-label">Phase 01 / Days 1–30</div>
+            <h3>Audit &amp; Foundation</h3>
+            <p>We align on your brand voice, clean up your profile bios and highlights, and build your first month of content for review.</p>
+            <ul class="check-list">
+              <li>Channel audit &amp; competitor baseline</li>
+              <li>Content pillar &amp; voice alignment</li>
+              <li>First on-site capture session</li>
+              <li>Month-one calendar approval</li>
+            </ul>
+          </div>
+
+          <div class="phase-card active-blue">
+            <div class="phase-label">Phase 02 / Days 31–60</div>
+            <h3>Consistent Execution</h3>
+            <p>Your publishing cadence goes live across Instagram and TikTok while we monitor early audience retention and local engagement.</p>
+            <ul class="check-list">
+              <li>Weekly short-form video &amp; photo rollout</li>
+              <li>Active comment &amp; community engagement</li>
+              <li>First 30-day performance &amp; hook analysis</li>
+              <li>Refining formats based on real watch time</li>
+            </ul>
+          </div>
+
+          <div class="phase-card">
+            <div class="phase-label">Phase 03 / Days 61–90</div>
+            <h3>Scale &amp; Optimize</h3>
+            <p>We double down on your highest-performing storytelling angles and map out campaigns for the upcoming quarter.</p>
+            <ul class="check-list">
+              <li>Scaling top-performing Reel/TikTok series</li>
+              <li>Local collaboration or event spotlight push</li>
+              <li>Quarterly growth review &amp; ROI summary</li>
+              <li>Next-90-day content roadmap</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-grey">
+      <div class="container">
+        <div class="philosophy-box">
+          <div class="eyebrow">Our Philosophy</div>
+          <h3>"Stay genuine, stay authentic."</h3>
+          <p>Modern audiences scroll past over-scripted ads and generic stock templates in a fraction of a second. Authentic Services, LLC was built on a straightforward premise: the strongest marketing asset your business owns is the real work you already do every day. By documenting your team, your process, and your customer experience with clarity and consistency, we turn casual scrollers into loyal supporters.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Frequently Asked Questions</h2>
+          <p>Select any question below to review how we partner with clients.</p>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item">
+            <button class="faq-question" type="button">
+              Which social media platforms do you manage?
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              We focus primarily on Instagram and TikTok for short-form video, Reels, and local community growth, with cross-posting support for Facebook and LinkedIn depending on where your customers spend time.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" type="button">
+              Do I get to approve posts and videos before they go live?
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              Yes. Every client receives a shared content calendar containing all drafts, edited videos, captions, and scheduled publish dates for review and approval before anything goes live.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" type="button">
+              How do on-site content shoots work?
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              Before arriving on-site, we send a focused shot list tailored to your upcoming calendar. During a 60–90 minute session at your location or event, we capture vertical video clips and photos efficiently without disrupting your staff or customers.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" type="button">
+              How quickly can we get started after submitting an inquiry?
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              Once you submit the client inquiry form, we review your current social channels and follow up within one business day to schedule a brief discovery call. Most onboarding kickoffs begin within one week of agreement.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       PAGE VIEW 4: CONTACT / CLIENT INTAKE
+       ========================================================= -->
+  <main id="view-contact" class="page-view">
+    <section class="page-banner">
+      <div class="container">
+        <div class="eyebrow">Contact &amp; Client Intake</div>
+        <h1>Start a conversation with Authentic Services, LLC.</h1>
+        <p>Share a few details about your business and goals. We review every inquiry personally and respond within one business day.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container contact-layout">
+        <!-- Interactive Inquiry Form Preview -->
+        <div class="form-card">
+          <h3>Client Inquiry Preview</h3>
+          <p>Test the client intake flow below, or connect your live Google Form in the panel on the right.</p>
+
+          <form id="intakePreviewForm">
+            <div class="form-group">
+              <label for="clientName">Your Name *</label>
+              <input type="text" id="clientName" class="form-control" placeholder="e.g., Jordan Taylor" required>
+            </div>
+
+            <div class="form-group">
+              <label for="clientEmail">Email Address *</label>
+              <input type="email" id="clientEmail" class="form-control" placeholder="jordan@yourbusiness.com" required>
+            </div>
+
+            <div class="form-group">
+              <label for="companyName">Company or Brand Name *</label>
+              <input type="text" id="companyName" class="form-control" placeholder="Your Business Name" required>
+            </div>
+
+            <div class="form-group">
+              <label for="socialHandles">Current Website or Social Handles</label>
+              <input type="text" id="socialHandles" class="form-control" placeholder="@yourhandle or yourwebsite.com">
+            </div>
+
+            <div class="form-group">
+              <label>Services Interested In</label>
+              <div class="checkbox-grid">
+                <label class="checkbox-option"><input type="checkbox" name="service" value="Social Media Management"> Social Media Management</label>
+                <label class="checkbox-option"><input type="checkbox" name="service" value="Content Creation"> Content Creation</label>
+                <label class="checkbox-option"><input type="checkbox" name="service" value="Brand Storytelling"> Brand Storytelling</label>
+                <label class="checkbox-option"><input type="checkbox" name="service" value="Full-Service Retainer"> Full-Service Retainer</label>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="clientGoals">Main Goals Over the Next 3–6 Months *</label>
+              <textarea id="clientGoals" class="form-control" rows="4" placeholder="Tell us what you want to improve, launch, or grow..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn" style="width: 100%;">Submit Inquiry Preview</button>
+
+            <div id="formFeedback" class="form-feedback" role="status">
+              <strong>Inquiry Preview Received:</strong> Thank you! Once your live Google Form is embedded on GitHub Pages, client submissions will go directly to your Google Sheet and email inbox.
+            </div>
+          </form>
+        </div>
+
+        <!-- Ready-to-Use Google Form Embed Container -->
+        <div class="google-form-wrapper">
+          <div class="google-form-header">
+            <h3>Live Google Form Embed Container</h3>
+            <p>Ready for your GitHub Pages deployment—paste your Google Form <code>&lt;iframe&gt;</code> code directly inside this card.</p>
+          </div>
+
+          <!-- STEP 1: DELETE THIS PLACEHOLDER DIV AND PASTE YOUR GOOGLE FORM <iframe ...></iframe> CODE BELOW -->
+          <div class="form-placeholder">
+            <h4>Paste Google Form Snippet Here</h4>
+            <p>In Google Forms, click <strong>Send &gt; Embed HTML (&lt; &gt;)</strong>, copy the snippet, and replace this box inside <code>index.html</code>.</p>
+            <div class="code-pill">Set width="100%" on your &lt;iframe&gt;</div>
+          </div>
+          <!-- STEP 2: DO NOT PASTE BELOW THIS LINE -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Shared Dark Navy Footer -->
   <footer>
     <div class="container footer-inner">
       <div>&copy; 2026 Authentic Services, LLC. All rights reserved.</div>
+      <div class="footer-nav">
+        <button data-target="home">Home</button>
+        <button data-target="services">Services</button>
+        <button data-target="roadmap">Roadmap &amp; Approach</button>
+        <button data-target="contact">Contact</button>
+      </div>
       <div class="footer-mantra">Stay genuine, stay authentic.</div>
     </div>
   </footer>
 
-  <!-- Self-Contained JavaScript for Mobile Navigation & FAQ Accordion -->
+  <!-- Self-Contained Navigation, Tier Filter, FAQ & Form Script -->
   <script>
     const menuToggle = document.getElementById('menuToggle');
     const navLinks = document.getElementById('navLinks');
+    const pageViews = document.querySelectorAll('.page-view');
+    const navButtons = document.querySelectorAll('.nav-link, .nav-cta');
 
+    // Switch between the 4 full page views
+    function switchPage(targetId) {
+      pageViews.forEach(view => {
+        view.classList.toggle('active', view.id === 'view-' + targetId);
+      });
+
+      navButtons.forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-target') === targetId);
+      });
+
+      navLinks.classList.remove('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Bind all navigation buttons, hero buttons, card links, and footer links
+    document.querySelectorAll('[data-target]').forEach(trigger => {
+      trigger.addEventListener('click', (e) => {
+        e.preventDefault();
+        const target = trigger.getAttribute('data-target');
+        if (target) {
+          switchPage(target);
+        }
+      });
+    });
+
+    // Mobile hamburger toggle
     if (menuToggle && navLinks) {
       menuToggle.addEventListener('click', () => {
         navLinks.classList.toggle('active');
       });
-
-      navLinks.querySelectorAll('a').forEach(link => {
-        link.addEventListener('click', () => {
-          navLinks.classList.remove('active');
-        });
-      });
     }
 
+    // Interactive Service Tier Comparison filter on Services view
+    const tierTabs = document.querySelectorAll('.tier-tab');
+    const tierCards = document.querySelectorAll('[data-tier-card]');
+
+    tierTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        const selectedTier = tab.getAttribute('data-tier');
+
+        tierTabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+
+        tierCards.forEach(card => {
+          const cardTier = card.getAttribute('data-tier-card');
+          if (selectedTier === 'all') {
+            card.style.opacity = '1';
+            card.classList.toggle('highlighted', cardTier === 'growth');
+          } else if (cardTier === selectedTier) {
+            card.style.opacity = '1';
+            card.classList.add('highlighted');
+          } else {
+            card.style.opacity = '0.5';
+            card.classList.remove('highlighted');
+          }
+        });
+      });
+    });
+
+    // Interactive FAQ Accordion on Roadmap & Approach view
     document.querySelectorAll('.faq-question').forEach(button => {
       button.addEventListener('click', () => {
         const item = button.parentElement;
@@ -658,6 +1625,18 @@
         icon.textContent = item.classList.contains('open') ? '−' : '+';
       });
     });
+
+    // Interactive Client Inquiry Form Preview feedback
+    const intakeForm = document.getElementById('intakePreviewForm');
+    const formFeedback = document.getElementById('formFeedback');
+
+    if (intakeForm && formFeedback) {
+      intakeForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        formFeedback.classList.add('visible');
+        intakeForm.reset();
+      });
+    }
   </script>
 
 </body>
