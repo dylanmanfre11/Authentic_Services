@@ -123,7 +123,7 @@ ol.steps li::before{background:#2563A6}
 .tick{--g:#E8ECF1}.lg{color:#0F2742}.lg.ph{color:#5A6675}
 .wm{font-size:1.18rem;line-height:.95;font-weight:800;letter-spacing:-.045em;color:#fff}
 .dot{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:#0F2742;color:#fff;font-weight:800;font-size:2rem;letter-spacing:-.05em;margin:0 0 18px}
-.dot.sky{background:#7FB2EA;color:#000}
+.dot.sky{background:#7FB2EA;color:#000;width:84px;height:84px;font-size:2.6rem;margin-bottom:22px}
 .lock{display:grid;gap:6px}.lock b{font-size:2.1rem;font-weight:800;letter-spacing:-.045em;color:#fff;line-height:.95;margin-bottom:6px}.lock span{font-size:.82rem;color:#A8B4C3}
 footer{padding:44px 0}footer .wrap{flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:18px}footer .lock{justify-items:center}
 .hero{padding-bottom:150px;background:linear-gradient(in oklab 180deg,#0F2742,#143457 45%,#38526F calc(100% - 150px),color-mix(in oklab,var(--c1) 2.8%,#38526F) calc(100% - 135px),color-mix(in oklab,var(--c1) 10.4%,#38526F) calc(100% - 120px),color-mix(in oklab,var(--c1) 21.6%,#38526F) calc(100% - 105px),color-mix(in oklab,var(--c1) 35.2%,#38526F) calc(100% - 90px),color-mix(in oklab,var(--c1) 50%,#38526F) calc(100% - 75px),color-mix(in oklab,var(--c1) 64.8%,#38526F) calc(100% - 60px),color-mix(in oklab,var(--c1) 78.4%,#38526F) calc(100% - 45px),color-mix(in oklab,var(--c1) 89.6%,#38526F) calc(100% - 30px),color-mix(in oklab,var(--c1) 97.2%,#38526F) calc(100% - 15px),var(--c1) 100%)}
@@ -240,7 +240,13 @@ header .nav ul{touch-action:none;-webkit-user-select:none;user-select:none}heade
 .tick{padding:40px 0;margin-bottom:-44px}@media(max-width:600px){.tick{padding:26px 0;margin-bottom:-28px}}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .form-msg{margin:0;font-size:1rem;font-weight:600;min-height:1.4em}.form-msg.ok{color:#7FB2EA}.form-msg.err{color:#FCA5A5}
-form.sent label,form.sent .btn{display:none}form.sent .form-msg{font-size:1.25rem;color:var(--text)}
+form.sent label,form.sent .btn,form.sent fieldset{display:none}
+fieldset.svc{border:0;padding:0;margin:0;min-width:0;display:grid;gap:12px}
+.svc legend{font-weight:600;font-size:.88rem;padding:0;margin-bottom:6px}
+.svc .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px}
+label.opt{display:flex;align-items:center;gap:10px;font-weight:500;font-size:.95rem;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);cursor:pointer;transition:border-color .2s,background-color .2s}
+label.opt input{width:18px;height:18px;padding:0;margin:0;flex:none;accent-color:#2563A6;cursor:pointer}
+label.opt:has(input:checked){border-color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,var(--bg))}form.sent .form-msg{font-size:1.25rem;color:var(--text)}
 .social{display:flex;gap:14px;justify-content:center;order:-1}
 .social a{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:1.35rem;text-decoration:none;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.06);transition:color .2s,border-color .2s,background .2s,transform .2s}
 .social a:hover{color:#7FB2EA;border-color:#7FB2EA;background:rgba(127,178,234,.12);transform:translateY(-2px)}
@@ -290,6 +296,10 @@ form.sent label,form.sent .btn{display:none}form.sent .form-msg{font-size:1.25re
  .hero{padding-top:128px}
  footer{padding-bottom:44px}
 }
+#contact .card{background:#fff;border-color:#D5DCE6;border-top-color:var(--accent)}
+#contact .card label,#contact .svc legend{color:#0F2742}
+#contact .card label.opt{color:#E8EEF8}
+#contact .form-msg.ok{color:#2563A6}#contact .form-msg.err{color:#B91C1C}#contact form.sent .form-msg{color:#0F2742}
 .lgi.ru{height:76px}@media(max-width:600px){.lgi.ru{height:54px}}
 </style>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/js/brands.min.js"></script>
@@ -362,7 +372,7 @@ form.sent label,form.sent .btn{display:none}form.sent .form-msg{font-size:1.25re
 </div></section>
 
 <section class="sec s5" id="faq"><div class="wrap">
-<h1 class="eyebrow">FAQ</h1><h2>Common questions</h2><p class="sub">Straight answers before you reach out.</p>
+<h1 class="eyebrow">FAQs</h1><h2>Common questions</h2><p class="sub">Straight answers before you reach out.</p>
 <details><summary>Are we locked into a long contract?</summary><p>No. We suggest a 90-day starting run so your cadence has time to work, then month-to-month with 30 days’ notice.</p></details>
 <details><summary>What do you need from us on shoot day?</summary><p>60–90 minutes of access to your normal operations or event. We send the shot list ahead and guide any on-camera moments.</p></details>
 <details><summary>Do we approve everything before it posts?</summary><p>Yes. Every video, caption and date is shared with you first, and nothing publishes until you sign off.</p></details>
@@ -381,7 +391,13 @@ form.sent label,form.sent .btn{display:none}form.sent .form-msg{font-size:1.25re
 <label>Your name<input name="name" required></label>
 <label>Business or brand<input name="business" required></label>
 <label>Email<input type="email" name="email" required></label>
-<label>Handles and 90-day goals<textarea name="goals" rows="4" required></textarea></label>
+<fieldset class="svc"><legend>Services</legend><div class="opts">
+<label class="opt"><input type="checkbox" name="services" value="Content creation">Content creation</label>
+<label class="opt"><input type="checkbox" name="services" value="Social media management">Social media management</label>
+<label class="opt"><input type="checkbox" name="services" value="Brand consulting">Brand Consulting</label>
+<label class="opt"><input type="checkbox" name="services" value="Live event coverage">Live event coverage</label>
+<label class="opt"><input type="checkbox" name="services" value="Other" id="svc-other">Other</label>
+</div><label class="other" hidden>Tell us what you need<input name="services_other"></label></fieldset>
 <button class="btn" type="submit">Send inquiry</button>
 <p class="form-msg" role="status" aria-live="polite"></p></form></div>
 </div></section>
@@ -454,7 +470,10 @@ place(active());
 <script>
 (function(){
 var f=document.getElementById('inquiry');if(!f)return;var msg=f.querySelector('.form-msg'),btn=f.querySelector('button[type=submit]');
-f.addEventListener('submit',function(e){e.preventDefault();btn.disabled=true;btn.textContent='Sending…';msg.className='form-msg';msg.textContent='';
+var oth=f.querySelector('#svc-other'),ob=f.querySelector('.other'),oi=ob&&ob.querySelector('input');
+if(oth&&ob)oth.addEventListener('change',function(){ob.hidden=!oth.checked;oi.required=oth.checked;if(oth.checked)oi.focus();else oi.value=''});
+f.addEventListener('change',function(e){if(e.target.name==='services'&&msg.classList.contains('err'))msg.textContent=''});
+f.addEventListener('submit',function(e){e.preventDefault();if(!f.querySelector('input[name=services]:checked')){msg.className='form-msg err';msg.textContent='Please choose at least one service.';return}btn.disabled=true;btn.textContent='Sending…';msg.className='form-msg';msg.textContent='';
  fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()})
  .then(function(r){if(!r.ok)throw new Error(r.status);f.classList.add('sent');msg.className='form-msg ok';msg.textContent="Thanks! Your inquiry is in. We'll reply within 24 business hours."})
  .catch(function(){btn.disabled=false;btn.textContent='Send inquiry';msg.className='form-msg err';msg.textContent='Something went wrong. Please email hello@authenticservicesllc.com instead.'});
