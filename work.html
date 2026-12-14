@@ -282,6 +282,15 @@ form.sent label,form.sent .btn{display:none}form.sent .form-msg{font-size:1.25re
 @media(max-width:760px){.t-slide{padding:28px 24px;gap:24px;min-height:380px}.t-photo{width:60px;height:60px;max-width:none;aspect-ratio:1/1}}
 #work.wp{position:relative;z-index:2;margin-top:-110px;padding-top:0;padding-bottom:150px;background:linear-gradient(in oklab 180deg,transparent 0,transparent 110px,var(--c1) 110px,var(--c3) 40%,var(--c4) 65%,var(--c6) calc(100% - 150px),color-mix(in oklab,#0F2742 10.4%,var(--c6)) calc(100% - 120px),color-mix(in oklab,#0F2742 35.2%,var(--c6)) calc(100% - 90px),color-mix(in oklab,#0F2742 64.8%,var(--c6)) calc(100% - 60px),color-mix(in oklab,#0F2742 89.6%,var(--c6)) calc(100% - 30px),#0F2742 100%)}
 .wp .gal-cta{margin-top:40px}
+
+/* DESKTOP: glass menu bar across the top (phones keep the bottom dock) */
+@media(min-width:761px){
+ html{scroll-padding-top:calc(100px + env(safe-area-inset-top,0px))}
+ header{top:calc(14px + env(safe-area-inset-top,0px));bottom:auto}
+ header .nav{width:calc(100% - 48px);max-width:1180px;justify-content:space-between;padding:8px 8px 8px 12px}
+ .hero{padding-top:128px}
+ footer{padding-bottom:44px}
+}
 </style>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/js/brands.min.js"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/js/solid.min.js"></script>
