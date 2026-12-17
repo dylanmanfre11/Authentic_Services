@@ -326,7 +326,14 @@ form.sent label,form.sent .btn{display:none}form.sent .form-msg{font-size:1.25re
 .cs-end{padding-top:48px;padding-bottom:150px;background:linear-gradient(in oklab 180deg,var(--c5),var(--c6) calc(100% - 150px),color-mix(in oklab,#0F2742 10.4%,var(--c6)) calc(100% - 120px),color-mix(in oklab,#0F2742 35.2%,var(--c6)) calc(100% - 90px),color-mix(in oklab,#0F2742 64.8%,var(--c6)) calc(100% - 60px),color-mix(in oklab,#0F2742 89.6%,var(--c6)) calc(100% - 30px),#0F2742 100%)}
 .sec.cs4{--a:var(--c4);--b:var(--c5)}
 .cs-pad{padding-top:48px;padding-bottom:48px}.cs-top{padding-top:12px;padding-bottom:48px}#top.hero{padding-bottom:110px}.s2#approach,.s3#results{padding-top:48px;padding-bottom:48px}
-@media(max-width:900px){.cs-stats,@media(max-width:760px){.cs-steps,.cs-ba{grid-template-columns:1fr}}
+@media(max-width:900px){.cs-stats{grid-template-columns:1fr}.cs-reels{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){.cs-steps,.cs-ba{grid-template-columns:1fr}}
+/* MATCHING RIMS: steps and results boxes use the Services box style */
+.cs-steps .card,.cs-stats .card{border:6px solid transparent;border-radius:26px;padding:32px 30px 30px;-webkit-backdrop-filter:none;backdrop-filter:none;
+ background:linear-gradient(160deg,#FFFFFF,#EEF3FA) padding-box,linear-gradient(135deg,#0F2742,#2563A6 45%,#7FB2EA 75%,#fff) border-box;
+ box-shadow:0 18px 40px rgba(15,39,66,.14)}
+.cs-steps .card:hover,.cs-stats .card:hover{box-shadow:0 24px 48px rgba(15,39,66,.2)}
+@media(max-width:760px){.cs-steps .card,.cs-stats .card{border-width:5px;border-radius:22px}}
 </style>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/js/brands.min.js"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/js/solid.min.js"></script>
