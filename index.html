@@ -318,6 +318,17 @@ label.opt:has(input:checked){border-color:var(--accent);background:color-mix(in 
  border:1px solid rgba(255,255,255,.75);box-shadow:inset 0 1px 0 #fff,inset 0 -2px 10px rgba(127,178,234,.28),0 18px 40px rgba(15,39,66,.14)}
 #services .card:hover{box-shadow:inset 0 1px 0 #fff,inset 0 -2px 10px rgba(127,178,234,.34),0 24px 48px rgba(15,39,66,.2)}
 #services .card::before{content:"";position:absolute;left:0;right:0;top:0;height:10px;background:linear-gradient(90deg,#0F2742,#2563A6 55%,#7FB2EA)}
+/* SERVICES CARDS: gradient rim with watermark number */
+#services .card{border:2px solid transparent;border-radius:24px;padding-top:32px;-webkit-backdrop-filter:none;backdrop-filter:none;
+ background:linear-gradient(160deg,#FFFFFF,#EEF3FA) padding-box,linear-gradient(135deg,#0F2742,#2563A6 45%,#7FB2EA 75%,#fff) border-box;
+ box-shadow:0 18px 40px rgba(15,39,66,.14)}
+#services .card:hover{box-shadow:0 24px 48px rgba(15,39,66,.2)}
+#services .card::before{display:none}
+#services .card .tag{position:absolute;right:10px;bottom:-22px;margin:0;padding:0;background:none;border-radius:0;font-size:9rem;font-weight:800;letter-spacing:-.06em;line-height:1;color:transparent;-webkit-text-stroke:2px rgba(37,99,166,.2);z-index:-1;pointer-events:none}
+/* MATCHING RIMS: services boxes and testimonial frame share a 10px navy-to-sky gradient rim */
+#services .card{border:6px solid transparent;border-radius:26px;padding:32px 30px 30px}
+.t-frame{border:0;padding:10px;-webkit-backdrop-filter:none;backdrop-filter:none;background:linear-gradient(135deg,#0F2742,#2563A6 45%,#7FB2EA 75%,#fff);box-shadow:0 24px 50px rgba(15,39,66,.18)}
+@media(max-width:760px){#services .card{border-width:5px;border-radius:22px}.t-frame{padding:8px}}
 </style>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/js/brands.min.js"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/js/solid.min.js"></script>
