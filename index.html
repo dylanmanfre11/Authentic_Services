@@ -74,7 +74,7 @@ h2{font-size:clamp(1.7rem,3vw,2.3rem);line-height:1.18;letter-spacing:-.025em;fo
 .card p{color:var(--muted);font-size:.95rem;margin-bottom:14px}
 .tag{align-self:flex-start;font-size:.74rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--accent);background:color-mix(in srgb,var(--accent) 13%,transparent);border-radius:6px;padding:4px 10px;margin-bottom:14px}
 ul.ck{list-style:none;display:grid;gap:9px;font-size:.93rem}
-ul.ck li{padding-left:22px;position:relative}
+ul.ck{padding:0}ul.ck li{padding-left:22px;position:relative}
 ul.ck li::before{content:"\2713";position:absolute;left:0;color:var(--accent);font-weight:800}
 .card.feat{border:2px solid var(--accent)}
 .card .btn{margin-top:auto}.card ul.ck{margin-bottom:24px}
@@ -418,7 +418,7 @@ header .nav ul a{white-space:nowrap}
 
 <section class="sec dk" id="contact"><div class="wrap">
 <div><span class="dot sky">a.</span><h1 class="eyebrow">Contact Me</h1><h2>Start a conversation</h2>
-<p style="color:var(--muted);margin:0 0 20px">Prefer a 15-minute call? <a href="https://calendly.com/dylan-manfre/30" target="_blank" rel="noopener" style="color:var(--accent);font-weight:600">Book here</a></p>
+<p style="color:var(--muted);margin:0 0 20px">Prefer a 15-minute call? <a href="https://calendly.com/dylan-manfre/15" target="_blank" rel="noopener" style="color:var(--accent);font-weight:600">Book here</a></p>
 <div class="card" style="max-width:720px"><!-- NETLIFY FORM: submissions appear under Forms in Netlify. Turn on email alerts in Forms > Submission notifications. -->
 <form name="inquiry" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="inquiry">
 <input type="hidden" name="form-name" value="inquiry">
@@ -517,7 +517,7 @@ f.addEventListener('change',function(e){if(e.target.name==='services'&&msg.class
 f.addEventListener('submit',function(e){e.preventDefault();if(!f.querySelector('input[name=services]:checked')){msg.className='form-msg err';msg.textContent='Please choose at least one service.';return}btn.disabled=true;btn.textContent='Sending…';msg.className='form-msg';msg.textContent='';
  fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()})
  .then(function(r){if(!r.ok)throw new Error(r.status);f.classList.add('sent');msg.className='form-msg ok';msg.textContent="Thanks! Your inquiry is in. We'll reply within 24 business hours."})
- .catch(function(){btn.disabled=false;btn.textContent='Send inquiry';msg.className='form-msg err';msg.textContent='Something went wrong. Please email hello@authenticservicesllc.com instead.'});
+ .catch(function(){btn.disabled=false;btn.textContent='Send inquiry';msg.className='form-msg err';msg.textContent='Something went wrong. Please email DylanManfre11@gmail.com instead.'});
 });
 })();
 </script>
