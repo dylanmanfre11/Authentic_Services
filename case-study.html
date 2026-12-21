@@ -330,7 +330,7 @@ form.sent label,form.sent .btn{display:none}form.sent .form-msg{font-size:1.25re
 .cs-cta .btn{padding:16px 34px;font-size:1.05rem}
 .cs-end{padding-top:48px;padding-bottom:150px;background:linear-gradient(in oklab 180deg,var(--c5),var(--c6) calc(100% - 150px),color-mix(in oklab,#0F2742 10.4%,var(--c6)) calc(100% - 120px),color-mix(in oklab,#0F2742 35.2%,var(--c6)) calc(100% - 90px),color-mix(in oklab,#0F2742 64.8%,var(--c6)) calc(100% - 60px),color-mix(in oklab,#0F2742 89.6%,var(--c6)) calc(100% - 30px),#0F2742 100%)}
 .sec.cs4{--a:var(--c4);--b:var(--c5)}
-.cs-pad{padding-top:48px;padding-bottom:48px}.cs-top{padding-top:12px;padding-bottom:48px}#top.hero{padding-bottom:110px}#approach,#results{padding-top:48px;padding-bottom:48px}
+.cs-pad{padding-top:48px;padding-bottom:48px}.cs-top{padding-top:12px;padding-bottom:48px}#top.hero{padding-bottom:110px}#approach,#results{padding-top:48px;padding-bottom:48px}#approach{padding-bottom:24px}#content.cs-pad{padding-top:24px}
 @media(max-width:900px){.cs-stats{grid-template-columns:1fr}.cs-reels{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:760px){.cs-steps,.cs-ba{grid-template-columns:1fr}.cs-reels{gap:12px}.cs-reels .tile:last-child{grid-column:auto;aspect-ratio:9/16}}
 /* MATCHING RIMS: steps and results boxes use the Services box style */
@@ -348,6 +348,11 @@ header .brand .wm1 i{font-style:normal;color:#7FB2EA}
 header .nav ul a{white-space:nowrap}
 @media(min-width:761px) and (max-width:1100px){header .brand .wm1{font-size:1.3rem;padding:0 4px 2px 8px}header .nav ul a{font-size:.85rem;padding:9px 11px}header .nav .btn{margin-left:4px;padding:10px 15px}}
 @media(min-width:761px) and (max-width:900px){header .nav{width:calc(100% - 32px);padding:6px 6px 6px 8px;gap:12px}header .brand .wm1{font-size:1.08rem;padding:0 2px 2px 6px}header .nav ul a{font-size:.8rem;padding:8px 9px}header .nav .btn{font-size:.8rem;padding:9px 13px}}
+/* CASE STUDY HERO: client logo sits large on the right, over the a. */
+@media(min-width:761px){#top .wrap{--lw:clamp(190px,24vw,300px)}#top .cs-logo{position:absolute;right:22px;top:50%;height:var(--lw);width:auto;margin:0;translate:0 -50%;z-index:2;filter:drop-shadow(0 10px 24px rgba(8,18,36,.4))}#top h1{max-width:min(760px,calc(100% - var(--lw) - 48px))}#top p.lead{max-width:min(600px,calc(100% - var(--lw) - 48px))}}
+@media(max-width:760px){#top .cs-logo{height:132px;margin:0 0 20px auto}}
+/* UNIFORM SECTION GAPS: every light section meets the next with the same tighter gap */
+#before-after{padding-bottom:24px}#results,#approach{padding-top:24px;padding-bottom:24px}#content.cs-pad{padding-top:24px;padding-bottom:24px}#more.cs-end{padding-top:24px}
 </style>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/js/brands.min.js"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/js/solid.min.js"></script>
@@ -362,7 +367,7 @@ header .nav ul a{white-space:nowrap}
 <section class="hero" id="top"><div class="orbs"><i></i><i></i></div><div class="wrap">
 <img class="cs-logo" src="Images/bigbluebbq-white.png" alt="Big Blue BBQ logo" width="280" height="288">
 <h1>Big Blue BBQ<br><em>[the result in one line.]</em></h1>
-<p class="lead">[One or two sentences on who Big Blue BBQ is, what they were up against and what we set out to do together.]</p>
+<p class="lead">Big Blue BBQ had full-scale social media management done by Authentic Services and went from a brand who posted six times a year, to having one post generate over 200k impressions.</p>
 <div class="actions"><a class="btn" href="./#contact">Start a project</a><a class="btn ghost" href="./">Return Home</a></div>
 </div></section>
 
@@ -391,10 +396,10 @@ header .nav ul a{white-space:nowrap}
 <h2>How we got there.</h2>
 <p class="sub">Three to four moves, each with a short plain-language explanation.</p>
 <div class="cs-steps">
-<div class="card"><div class="cs-num">01</div><h3>[Show up where the work happens]</h3><p>On-site shoots that capture real moments instead of staged ones.</p></div>
-<div class="card"><div class="cs-num">02</div><h3>[Keep the voice genuine]</h3><p>Captions and stories that sound like the owner, not an agency.</p></div>
-<div class="card"><div class="cs-num">03</div><h3>[Stay consistent]</h3><p>A posting rhythm the business can count on every week.</p></div>
-<div class="card"><div class="cs-num">04</div><h3>[Build community]</h3><p>Replies, tags and local partnerships that turn viewers into regulars.</p></div>
+<div class="card"><div class="cs-num">01</div><h3>Intentional content that resonates with fans</h3><p>On-site shoots that capture real moments instead of staged ones.</p></div>
+<div class="card"><div class="cs-num">02</div><h3>Cosmetic Revamp</h3><p>Captions and stories that sound like the owner, not an agency.</p></div>
+<div class="card"><div class="cs-num">03</div><h3>Established a clear content strategy</h3><p>A posting rhythm the business can count on every week.</p></div>
+<div class="card"><div class="cs-num">04</div><h3>Genuine audience engagement</h3><p>Replies, tags and local partnerships that turn viewers into regulars.</p></div>
 </div></div></section>
 
 <section class="sec cs4 cs-pad" id="content"><div class="wrap">
