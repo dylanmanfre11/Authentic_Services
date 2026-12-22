@@ -344,6 +344,8 @@ header .nav ul a{white-space:nowrap}
 /* TESTIMONIAL NAME: larger than the quote text, smaller than a heading */
 .t-who{gap:4px}.t-who b{font-size:1.45rem;font-weight:800;letter-spacing:-.02em;line-height:1.2}.t-who span{font-size:1.1rem}
 @media(max-width:760px){.t-who b{font-size:1.25rem}.t-who span{font-size:1rem}}
+/* TESTIMONIAL SWIPE: small gap between cards */
+.t-track{gap:16px}@media(max-width:760px){.t-track{gap:12px}}
 /* ABOUT TO FAQS: same gap as Testimonials to About */
 #about{padding-bottom:48px}#faq{padding-top:48px}
 /* TICKER LOGOS: larger, filling more of the bar (bar height unchanged) */
@@ -541,7 +543,7 @@ if(dots)sl.forEach(function(_,n){var b=document.createElement('button');b.type='
 function mark(){if(!dots)return;[].forEach.call(dots.children,function(b,n){b.setAttribute('aria-current',n===i?'true':'false')})}
 function go(n){i=(n+sl.length)%sl.length;tr.scrollTo({left:sl[i].offsetLeft-tr.offsetLeft,behavior:'smooth'});mark()}
 c.querySelector('.t-prev').addEventListener('click',function(){go(i-1)});c.querySelector('.t-next').addEventListener('click',function(){go(i+1)});
-var t;tr.addEventListener('scroll',function(){clearTimeout(t);t=setTimeout(function(){i=Math.round(tr.scrollLeft/tr.clientWidth);mark()},80)},{passive:true});
+var t;tr.addEventListener('scroll',function(){clearTimeout(t);t=setTimeout(function(){i=Math.round(tr.scrollLeft/(sl[1]?sl[1].offsetLeft-sl[0].offsetLeft:tr.clientWidth));mark()},80)},{passive:true});
 c.addEventListener('keydown',function(e){if(e.key==='ArrowLeft')go(i-1);if(e.key==='ArrowRight')go(i+1)});
 mark();
 })();
