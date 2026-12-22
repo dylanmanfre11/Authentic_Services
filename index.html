@@ -349,6 +349,9 @@ header .nav ul a{white-space:nowrap}
 /* TICKER LOGOS: larger, filling more of the bar (bar height unchanged) */
 .tick{padding:28px 0}.lgi{height:120px}.lgi.ru{height:95px}
 @media(max-width:600px){.tick{padding:18px 0}.lgi{height:84px}.lgi.ru{height:66px}}
+/* TICKER SPACING: each logo's built-in empty space is cancelled so the visible gap between every pair is equal */
+.lgi.mt{margin-left:-52px;margin-right:50px}.lgi.bbq{margin-left:-4px;margin-right:92px}.lgi.ru{margin-left:-10px;margin-right:86px}
+@media(max-width:600px){.lgi.mt{margin-left:-36px;margin-right:12px}.lgi.bbq{margin-left:-3px;margin-right:41px}.lgi.ru{margin-left:-7px;margin-right:37px}}
 </style>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/js/brands.min.js"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/js/solid.min.js"></script>
@@ -368,21 +371,21 @@ header .nav ul a{white-space:nowrap}
 </div>
 <div class="tick" aria-label="Recent partners"><div class="trk"><div class="grp">
 <!-- PARTNER LOGOS: logo files live in the Images folder. Each logo appears 5 times (the repeats fill wide screens), so update every copy when you swap one. -->
-<img class="lgi" src="Images/mtdjs-wordmark.png" alt="Magic Touch DJs" width="472" height="172">
-<img class="lgi" src="Images/bigbluebbq.png" alt="Big Blue BBQ" width="96" height="96">
+<img class="lgi mt" src="Images/mtdjs-wordmark.png" alt="Magic Touch DJs" width="472" height="172">
+<img class="lgi bbq" src="Images/bigbluebbq.png" alt="Big Blue BBQ" width="96" height="96">
 <img class="lgi ru" src="Images/runningunicorns_logo.png" alt="Running Unicorns" width="715" height="192">
 <!-- repeats so the loop fills wide screens: update these copies too when you swap a logo -->
-<img class="lgi" src="Images/mtdjs-wordmark.png" alt="" width="472" height="172" aria-hidden="true">
-<img class="lgi" src="Images/bigbluebbq.png" alt="" width="96" height="96" aria-hidden="true">
+<img class="lgi mt" src="Images/mtdjs-wordmark.png" alt="" width="472" height="172" aria-hidden="true">
+<img class="lgi bbq" src="Images/bigbluebbq.png" alt="" width="96" height="96" aria-hidden="true">
 <img class="lgi ru" src="Images/runningunicorns_logo.png" alt="" width="715" height="192" aria-hidden="true">
-<img class="lgi" src="Images/mtdjs-wordmark.png" alt="" width="472" height="172" aria-hidden="true">
-<img class="lgi" src="Images/bigbluebbq.png" alt="" width="96" height="96" aria-hidden="true">
+<img class="lgi mt" src="Images/mtdjs-wordmark.png" alt="" width="472" height="172" aria-hidden="true">
+<img class="lgi bbq" src="Images/bigbluebbq.png" alt="" width="96" height="96" aria-hidden="true">
 <img class="lgi ru" src="Images/runningunicorns_logo.png" alt="" width="715" height="192" aria-hidden="true">
-<img class="lgi" src="Images/mtdjs-wordmark.png" alt="" width="472" height="172" aria-hidden="true">
-<img class="lgi" src="Images/bigbluebbq.png" alt="" width="96" height="96" aria-hidden="true">
+<img class="lgi mt" src="Images/mtdjs-wordmark.png" alt="" width="472" height="172" aria-hidden="true">
+<img class="lgi bbq" src="Images/bigbluebbq.png" alt="" width="96" height="96" aria-hidden="true">
 <img class="lgi ru" src="Images/runningunicorns_logo.png" alt="" width="715" height="192" aria-hidden="true">
-<img class="lgi" src="Images/mtdjs-wordmark.png" alt="" width="472" height="172" aria-hidden="true">
-<img class="lgi" src="Images/bigbluebbq.png" alt="" width="96" height="96" aria-hidden="true">
+<img class="lgi mt" src="Images/mtdjs-wordmark.png" alt="" width="472" height="172" aria-hidden="true">
+<img class="lgi bbq" src="Images/bigbluebbq.png" alt="" width="96" height="96" aria-hidden="true">
 <img class="lgi ru" src="Images/runningunicorns_logo.png" alt="" width="715" height="192" aria-hidden="true">
 </div></div></div>
 </section>
