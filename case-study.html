@@ -390,7 +390,7 @@ img.dot{display:block;background:none;object-fit:contain}
 @media(max-width:600px){
  .cs-reels{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:0 -22px;padding:0 22px;scroll-padding:0 22px}
  .cs-reels::-webkit-scrollbar{display:none}
- .cs-reels .tile,.cs-reels .tile:last-child{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always}
+ .cs-reels .tile,.cs-reels .tile:last-child{flex:0 0 100%;scroll-snap-align:center}
  .reel-dots{display:flex;justify-content:center;gap:8px;margin-top:16px}
  .reel-dots button{width:9px;height:9px;padding:0;border:0;border-radius:999px;background:rgba(15,39,66,.25);cursor:pointer;transition:width .3s,background .3s}
  .reel-dots button[aria-current="true"]{width:26px;background:#2563A6}
@@ -400,11 +400,11 @@ img.dot{display:block;background:none;object-fit:contain}
 @media(max-width:600px){
  .cs-reels{gap:12px;padding:0 16vw;scroll-padding:0}
  .cs-reels .tile,.cs-reels .tile:last-child{flex:0 0 68vw;scroll-snap-align:center}
- .js .cs-reels .tile{transition:opacity .7s ease var(--d,0s),translate .7s ease var(--d,0s),transform .4s cubic-bezier(.22,1,.36,1),filter .4s ease}
- .cs-reels.live .tile:not(.on){transform:scale(.66);transform-origin:right center}
- .cs-reels.live .tile.on~.tile{transform-origin:left center}
- .cs-reels .tile::before{content:"";position:absolute;inset:0;background:#5A6675;opacity:0;transition:opacity .4s ease;z-index:2;pointer-events:none}
- .cs-reels.live .tile:not(.on)::before{opacity:1}
+ .js .cs-reels .tile{transition:opacity .7s ease var(--d,0s),translate .7s ease var(--d,0s)}
+ .cs-reels.live .tile{transform:scale(var(--s,1));transform-origin:var(--ox,center) center;will-change:transform}
+ 
+ .cs-reels .tile::before{content:"";position:absolute;inset:0;background:#5A6675;opacity:0;z-index:2;pointer-events:none}
+ .cs-reels.live .tile::before{opacity:var(--o,0)}
  .cs-reels.live .tile:not(.on)::after{opacity:0}
  .cs-reels .tile.play::after{transition:opacity .3s ease}
 }
@@ -484,8 +484,9 @@ var d=document.createElement('div');d.className='reel-dots';d.setAttribute('aria
 tiles.forEach(function(tile,i){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Reel '+(i+1));
 b.addEventListener('click',function(){var g=parseFloat(getComputedStyle(t).columnGap)||0;t.scrollTo({left:i*(tiles[0].offsetWidth+g),behavior:'smooth'})});d.appendChild(b)});t.classList.add('live');
 t.after(d);var bs=d.querySelectorAll('button');
-function upd(){var w=t.clientWidth,g=parseFloat(getComputedStyle(t).columnGap)||0,i=Math.round(t.scrollLeft/(tiles[0].offsetWidth+g||w));bs.forEach(function(b,j){b.setAttribute('aria-current',j===i?'true':'false')});tiles.forEach(function(tile,j){tile.classList.toggle('on',j===i)})}
-t.addEventListener('scroll',function(){requestAnimationFrame(upd)},{passive:true});addEventListener('resize',upd);upd();
+var busy=false;
+function upd(){busy=false;var w=t.clientWidth,g=parseFloat(getComputedStyle(t).columnGap)||0,st=tiles[0].offsetWidth+g||w,i=Math.round(t.scrollLeft/st),vc=t.scrollLeft+w/2;bs.forEach(function(b,j){b.setAttribute('aria-current',j===i?'true':'false')});tiles.forEach(function(tile,j){tile.classList.toggle('on',j===i);var dd=(tile.offsetLeft-t.offsetLeft+tile.offsetWidth/2-vc)/st,a=Math.min(Math.abs(dd),1);tile.style.setProperty('--s',(1-.34*a).toFixed(4));tile.style.setProperty('--o',a.toFixed(3));tile.style.setProperty('--ox',dd<0?'right':'left')})}
+t.addEventListener('scroll',function(){if(!busy){busy=true;requestAnimationFrame(upd)}},{passive:true});addEventListener('resize',upd);upd();
 })();
 </script>
 <div class="reel-modal" id="reelModal" role="dialog" aria-modal="true" aria-label="Instagram reel"><div class="reel-wrap"><button type="button" class="reel-close" aria-label="Close">&times;</button><div class="reel-box"></div><a class="reel-link" target="_blank" rel="noopener">Open on Instagram</a></div></div>
