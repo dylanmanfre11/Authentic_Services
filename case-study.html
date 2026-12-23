@@ -396,6 +396,18 @@ img.dot{display:block;background:none;object-fit:contain}
  .reel-dots button[aria-current="true"]{width:26px;background:#2563A6}
 }
 @media(min-width:601px){.reel-dots{display:none}}
+/* PHONE REEL GALLERY: one reel centred, smaller grey reels peeking at the sides */
+@media(max-width:600px){
+ .cs-reels{gap:12px;padding:0 16vw;scroll-padding:0}
+ .cs-reels .tile,.cs-reels .tile:last-child{flex:0 0 68vw;scroll-snap-align:center}
+ .js .cs-reels .tile{transition:opacity .7s ease var(--d,0s),translate .7s ease var(--d,0s),transform .4s cubic-bezier(.22,1,.36,1),filter .4s ease}
+ .cs-reels.live .tile:not(.on){transform:scale(.66);transform-origin:right center}
+ .cs-reels.live .tile.on~.tile{transform-origin:left center}
+ .cs-reels .tile::before{content:"";position:absolute;inset:0;background:#5A6675;opacity:0;transition:opacity .4s ease;z-index:2;pointer-events:none}
+ .cs-reels.live .tile:not(.on)::before{opacity:1}
+ .cs-reels.live .tile:not(.on)::after{opacity:0}
+ .cs-reels .tile.play::after{transition:opacity .3s ease}
+}
 </style>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/js/brands.min.js"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/js/solid.min.js"></script>
@@ -449,7 +461,7 @@ img.dot{display:block;background:none;object-fit:contain}
 <span class="eyebrow">The content</span>
 <h2>Reels we made</h2>
 <!-- REELS: to add content, put files in the Images folder and swap each img src, e.g. src="Images/bbq-reel-1.jpg". For a video, replace the img with <video src="Images/bbq-reel-1.mp4" poster="Images/bbq-reel-1.jpg" muted loop playsinline autoplay></video>. Update the alt text and caption too. -->
-<div class="cs-reels"><figure class="tile play rv reel" style="--d:0.00s"><button type="button" class="reel-open" data-reel="De7KSzcDRWl" aria-label="Play Big Blue BBQ reel 4"><span class="reel-cover photo"><img src="Images/bbq-reel-4.jpg" alt="" width="661" height="1280"></span></button><figcaption><b>Reel</b><span>Tap to play</span></figcaption></figure><figure class="tile play rv reel" style="--d:0.06s"><button type="button" class="reel-open" data-reel="DgGZ_K8Dn2c" aria-label="Play Big Blue BBQ reel 2"><span class="reel-cover photo"><img src="Images/bbq-reel-2.jpg" alt="" width="653" height="1280"></span></button><figcaption><b>Reel</b><span>Tap to play</span></figcaption></figure><figure class="tile play rv reel" style="--d:0.12s"><button type="button" class="reel-open" data-reel="DgyEzPbxjqL" aria-label="Play Big Blue BBQ reel 3"><span class="reel-cover photo"><img src="Images/bbq-reel-3.jpg" alt="" width="684" height="1280"></span></button><figcaption><b>Reel</b><span>Tap to play</span></figcaption></figure><figure class="tile play rv reel" style="--d:0.18s"><button type="button" class="reel-open" data-reel="Dg-8wnLhuLg" aria-label="Play Big Blue BBQ reel 1"><span class="reel-cover photo"><img src="Images/bbq-reel-1.jpg" alt="" width="705" height="1280"></span></button><figcaption><b>Reel</b><span>Tap to play</span></figcaption></figure></div>
+<div class="cs-reels"><figure class="tile play rv reel" style="--d:0.00s"><button type="button" class="reel-open" data-reel="De7KSzcDRWl" aria-label="Play Big Blue BBQ reel 4"><span class="reel-cover photo"><img src="Images/bbq-reel-4.jpg" alt="" width="661" height="1280"></span></button></figure><figure class="tile play rv reel" style="--d:0.06s"><button type="button" class="reel-open" data-reel="DgGZ_K8Dn2c" aria-label="Play Big Blue BBQ reel 2"><span class="reel-cover photo"><img src="Images/bbq-reel-2.jpg" alt="" width="653" height="1280"></span></button></figure><figure class="tile play rv reel" style="--d:0.12s"><button type="button" class="reel-open" data-reel="DgyEzPbxjqL" aria-label="Play Big Blue BBQ reel 3"><span class="reel-cover photo"><img src="Images/bbq-reel-3.jpg" alt="" width="684" height="1280"></span></button></figure><figure class="tile play rv reel" style="--d:0.18s"><button type="button" class="reel-open" data-reel="Dg-8wnLhuLg" aria-label="Play Big Blue BBQ reel 1"><span class="reel-cover photo"><img src="Images/bbq-reel-1.jpg" alt="" width="705" height="1280"></span></button></figure></div>
 </div></section>
 
 <section class="sec cs-end" id="more"><div class="wrap">
@@ -470,9 +482,9 @@ img.dot{display:block;background:none;object-fit:contain}
 (function(){var t=document.querySelector('.cs-reels');if(!t)return;var tiles=t.querySelectorAll('.tile');if(tiles.length<2)return;
 var d=document.createElement('div');d.className='reel-dots';d.setAttribute('aria-label','Choose a reel');
 tiles.forEach(function(tile,i){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Reel '+(i+1));
-b.addEventListener('click',function(){t.scrollTo({left:tile.offsetLeft-t.offsetLeft-22,behavior:'smooth'})});d.appendChild(b)});
+b.addEventListener('click',function(){var g=parseFloat(getComputedStyle(t).columnGap)||0;t.scrollTo({left:i*(tiles[0].offsetWidth+g),behavior:'smooth'})});d.appendChild(b)});t.classList.add('live');
 t.after(d);var bs=d.querySelectorAll('button');
-function upd(){var w=t.clientWidth,i=Math.round(t.scrollLeft/(tiles[0].offsetWidth+16||w));bs.forEach(function(b,j){b.setAttribute('aria-current',j===i?'true':'false')})}
+function upd(){var w=t.clientWidth,g=parseFloat(getComputedStyle(t).columnGap)||0,i=Math.round(t.scrollLeft/(tiles[0].offsetWidth+g||w));bs.forEach(function(b,j){b.setAttribute('aria-current',j===i?'true':'false')});tiles.forEach(function(tile,j){tile.classList.toggle('on',j===i)})}
 t.addEventListener('scroll',function(){requestAnimationFrame(upd)},{passive:true});addEventListener('resize',upd);upd();
 })();
 </script>
