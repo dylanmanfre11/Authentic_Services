@@ -312,6 +312,7 @@ label.opt:has(input:checked){border-color:var(--accent);background:color-mix(in 
 #contact .form-msg:empty{display:none}#contact .form-msg.ok{color:#2563A6}#contact .form-msg.err{color:#B91C1C}#contact form.sent .form-msg{color:#0F2742}
 .lgi.ru{height:76px}@media(max-width:600px){.lgi.ru{height:54px}}
 [hidden]{display:none!important}
+img.dot{display:block;background:none;object-fit:contain}
 /* SERVICES CARDS: thicker gradient top bar */
 #services .card{position:relative;overflow:hidden;border-top:0;padding-top:40px;isolation:isolate;border-radius:22px;
  background:radial-gradient(120% 60% at 20% 0%,rgba(255,255,255,.6),transparent 55%),linear-gradient(150deg,rgba(255,255,255,.55),rgba(255,255,255,.18) 48%,rgba(127,178,234,.22));
@@ -340,10 +341,12 @@ header .nav ul a{white-space:nowrap}
 @media(min-width:761px) and (max-width:900px){header .nav{width:calc(100% - 32px);padding:6px 6px 6px 8px;gap:12px}header .brand .wm1{font-size:1.08rem;padding:0 2px 2px 6px}header .nav ul a{font-size:.8rem;padding:8px 9px}header .nav .btn{font-size:.8rem;padding:9px 13px}}
 /* LONG TESTIMONIAL: smaller type with space between paragraphs */
 .t-slide.t-long blockquote{display:grid;gap:16px}
-.t-slide.t-long .t-quote{font-size:clamp(1.05rem,1.5vw,1.3rem);line-height:1.6}
+
 /* TESTIMONIAL NAME: larger than the quote text, smaller than a heading */
 .t-who{gap:4px}.t-who b{font-size:1.45rem;font-weight:800;letter-spacing:-.02em;line-height:1.2}.t-who span{font-size:1.1rem}
 @media(max-width:760px){.t-who b{font-size:1.25rem}.t-who span{font-size:1rem}}
+/* TESTIMONIAL QUOTE: same size as the client name */
+.t-quote{font-size:1.45rem}@media(max-width:760px){.t-quote{font-size:1.25rem}}
 /* TESTIMONIAL SWIPE: small gap between cards */
 .t-track{gap:16px}@media(max-width:760px){.t-track{gap:12px}}
 /* ABOUT TO FAQS: same gap as Testimonials to About */
@@ -397,7 +400,7 @@ header .nav ul a{white-space:nowrap}
 <div class="grid">
 <div class="card"><span class="tag">01</span><h3>Full-Scale Social Media Management</h3><p>Content calendar management, caption and hook writing and active community engagement.</p><ul class="ck"><li>Multiple platform offerings</li><li>Includes monthly metrics reporting.</li></ul></div>
 <div class="card"><span class="tag">02</span><h3> On-Site Content Creation</h3><p>Photo and video services edited into promotional materials for social media.</p><ul class="ck"><li>Includes social strategy session.</li><li>Event Coverage and Recap Content</li></ul></div>
-<div class="card"><span class="tag">03</span><h3>Brand Storytelling</h3><p>A profile audit with guidelines on how content can become intentional so every post has a purpose.</p><ul class="ck"><li>Brand consultations</li><li>Content messaging roadmap</li></ul></div>
+<div class="card"><span class="tag">03</span><h3>Brand Storytelling</h3><p>A profile audit showing how intentional content can tell a meaningful story about your brand.</p><ul class="ck"><li>Brand consultations</li><li>Content messaging roadmap</li></ul></div>
 </div></div></section>
 
 <section class="sec s2" id="testimonials"><div class="wrap">
@@ -406,7 +409,7 @@ header .nav ul a{white-space:nowrap}
 <div class="tcar" aria-roledescription="carousel" aria-label="Client testimonials">
 <div class="t-nav"><button class="t-arrow t-prev" type="button" aria-label="Previous testimonial"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="t-arrow t-next" type="button" aria-label="Next testimonial"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
 <div class="t-frame"><div class="t-track">
-<figure class="t-slide t-long" role="group" aria-roledescription="slide" aria-label="1 of 3"><blockquote><p class="t-quote">“Working with Dylan from Authentic LLC has been an absolute pleasure! He has done an incredible job helping revamp the Big Blue BBQ Tailgate website, Facebook, and Instagram, bringing a fresh new look, creativity, and energy to our brand. From improving our online presence to helping us create content that gets people talking (including having our very own viral moment!), Dylan has truly gone above and beyond.</p><p class="t-quote">We couldn’t be happier with everything he has brought to Big Blue BBQ. If you’re looking for someone who is not only talented but truly invested in helping your brand grow, Dylan and Authentic LLC are the way to go. We highly recommend him!”</p></blockquote><div class="t-foot"><div class="t-who"><b>Nicole Vingara</b><span>Big Blue BBQ</span></div><img class="t-photo" src="Images/nicole-vingara.jpg" alt="Nicole Vingara of Big Blue BBQ" width="120" height="120" loading="lazy"></div></figure>
+<figure class="t-slide t-long" role="group" aria-roledescription="slide" aria-label="1 of 3"><blockquote><p class="t-quote">“Working with Dylan from Authentic Services, LLC has been an absolute pleasure! He has done an incredible job helping revamp the Big Blue BBQ Tailgate website, Facebook, and Instagram, bringing a fresh new look, creativity, and energy to our brand. From improving our online presence to helping us create content that gets people talking (including having our very own viral moment!), Dylan has truly gone above and beyond.</p><p class="t-quote">We couldn’t be happier with everything he has brought to Big Blue BBQ. If you’re looking for someone who is not only talented but truly invested in helping your brand grow, Dylan and Authentic Services, LLC are the way to go. We highly recommend him!”</p></blockquote><div class="t-foot"><div class="t-who"><b>Nicole Vingara</b><span>Big Blue BBQ</span></div><img class="t-photo" src="Images/nicole-vingara.jpg" alt="Nicole Vingara of Big Blue BBQ" width="120" height="120" loading="lazy"></div></figure>
 <figure class="t-slide" role="group" aria-roledescription="slide" aria-label="2 of 3"><blockquote><p class="t-quote">“Client testimonial goes here. Two or three sentences about working together and the result they saw.”</p></blockquote><div class="t-foot"><div class="t-who"><b>Client name</b><span>Business name · City</span></div><img class="t-photo" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23143457'/%3E%3Cstop offset='1' stop-color='%232563A6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='120' height='120' fill='url%28%23g%29'/%3E%3Ccircle cx='60' cy='48' r='20' fill='none' stroke='%23E8ECF1' stroke-width='4'/%3E%3Cpath d='M26 104c5-20 18-30 34-30s29 10 34 30' fill='none' stroke='%23E8ECF1' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E" alt="Client photo placeholder" width="120" height="120" loading="lazy"></div></figure>
 <figure class="t-slide" role="group" aria-roledescription="slide" aria-label="3 of 3"><blockquote><p class="t-quote">“Client testimonial goes here. Two or three sentences about working together and the result they saw.”</p></blockquote><div class="t-foot"><div class="t-who"><b>Client name</b><span>Business name · City</span></div><img class="t-photo" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23143457'/%3E%3Cstop offset='1' stop-color='%232563A6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='120' height='120' fill='url%28%23g%29'/%3E%3Ccircle cx='60' cy='48' r='20' fill='none' stroke='%23E8ECF1' stroke-width='4'/%3E%3Cpath d='M26 104c5-20 18-30 34-30s29 10 34 30' fill='none' stroke='%23E8ECF1' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E" alt="Client photo placeholder" width="120" height="120" loading="lazy"></div></figure>
 </div></div>
@@ -428,11 +431,11 @@ header .nav ul a{white-space:nowrap}
 <details><summary>What is authentic storytelling?</summary><p>Our favorite question! It's communicating your narrative in a way that reamsins professional, but your personal touch and story shine through.</p></details>
 <details><summary>What does a content shoot look like?</summary><p>Depending on your goals, we'd meet with you, create photos and videos for your brand and leave you with the materials for your own use!</p></details>
 <details><summary>Do we approve everything before it posts?</summary><p>Of course! While we take many hours off your plate, your vision is still the one we're bringing to life! You are an important part of this journey!</p></details>
-<details><summary>Which platforms do you cover?</summary><p>Instagram and TikTok first, with cross-posting to Facebook and LinkedIn where your customers are.</p></details>
+<details><summary>Which platforms do you cover?</summary><p>We cover the platforms you're on! Want to add a new one? We handle that too!</p></details>
 </div></section>
 
 <section class="sec dk" id="contact"><div class="wrap">
-<div><span class="dot sky">a.</span><h1 class="eyebrow">Get in touch</h1><h2>Start a conversation</h2>
+<div><img class="dot sky" src="Images/a-circle.png" alt="" width="337" height="337"><h1 class="eyebrow">Get in touch</h1><h2>Start a conversation</h2>
 <p style="color:var(--muted);margin:0 0 20px">Prefer a 15-minute call? <a href="https://calendly.com/dylan-manfre/15" target="_blank" rel="noopener" style="color:var(--accent);font-weight:600">Book here</a></p>
 <div class="card" style="max-width:720px"><!-- NETLIFY FORM: submissions appear under Forms in Netlify. Turn on email alerts in Forms > Submission notifications. -->
 <form name="inquiry" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="inquiry">
