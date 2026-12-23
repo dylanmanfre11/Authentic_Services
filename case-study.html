@@ -473,7 +473,7 @@ img.dot{display:block;background:none;object-fit:contain}
 <section class="sec dk"><div class="wrap cs-cta">
 <img class="dot sky" src="Images/a-circle.png" alt="" width="337" height="337">
 <h2>Want results like these?</h2>
-<p>Tell me about your business and what you want your socials to do. I will reply within a day.</p>
+<p>Tell me about your business and what you want your socials to do. You can expect a 24-hour response time.</p>
 <div class="actions"><a class="btn" href="./#contact">Start a project</a></div>
 </div></section>
 
@@ -574,7 +574,7 @@ place(active());
 var f=document.getElementById('inquiry');if(!f)return;var msg=f.querySelector('.form-msg'),btn=f.querySelector('button[type=submit]');
 f.addEventListener('submit',function(e){e.preventDefault();btn.disabled=true;btn.textContent='Sending…';msg.className='form-msg';msg.textContent='';
  fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()})
- .then(function(r){if(!r.ok)throw new Error(r.status);f.classList.add('sent');msg.className='form-msg ok';msg.textContent="Thanks! Your inquiry is in. We'll reply within 24 business hours."})
+ .then(function(r){if(!r.ok)throw new Error(r.status);f.classList.add('sent');msg.className='form-msg ok';msg.textContent="Thanks! Your inquiry is in. You can expect a 24-hour response time."})
  .catch(function(){btn.disabled=false;btn.textContent='Send inquiry';msg.className='form-msg err';msg.textContent='Something went wrong. Please email hello@authenticservicesllc.com instead.'});
 });
 })();
