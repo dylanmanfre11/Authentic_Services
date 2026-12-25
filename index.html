@@ -357,6 +357,8 @@ header .nav ul a{white-space:nowrap}
 /* TICKER LOGOS: larger, filling more of the bar (bar height unchanged) */
 .tick{padding:28px 0}.lgi{height:120px}.lgi.ru{height:95px}
 @media(max-width:600px){.tick{padding:18px 0}.lgi{height:84px}.lgi.ru{height:66px}}
+/* TICKER COLOR: same navy as the page gradients; black logo lettering flips to white so it stays readable */
+.tick{--g:#0F2742}.lgi.bbq{filter:brightness(0) invert(1)}.lgi.ru{filter:invert(1) hue-rotate(180deg)}
 /* TICKER SPACING: each logo's built-in empty space is cancelled so the visible gap between every pair is equal */
 .lgi.mt{margin-left:-52px;margin-right:50px}.lgi.bbq{margin-left:-4px;margin-right:92px}.lgi.ru{margin-left:-10px;margin-right:86px}
 @media(max-width:600px){.lgi.mt{margin-left:-36px;margin-right:12px}.lgi.bbq{margin-left:-3px;margin-right:41px}.lgi.ru{margin-left:-7px;margin-right:37px}}
