@@ -439,6 +439,9 @@ header .nav ul .sub-menu a{padding:11px 14px;font-size:.92rem}}
 #more.cs-end{background:linear-gradient(180deg,rgba(15,39,66,0.000) calc(100% - 305px),rgba(15,39,66,0.010) calc(100% - 279px),rgba(15,39,66,0.027) calc(100% - 254px),rgba(15,39,66,0.053) calc(100% - 228px),rgba(15,39,66,0.092) calc(100% - 203px),rgba(15,39,66,0.146) calc(100% - 177px),rgba(15,39,66,0.216) calc(100% - 152px),rgba(15,39,66,0.300) calc(100% - 126px),rgba(15,39,66,0.397) calc(100% - 101px),rgba(15,39,66,0.500) calc(100% - 75px),rgba(15,39,66,0.603) calc(100% - 49px),rgba(15,39,66,0.700) calc(100% - 24px),rgba(15,39,66,0.779) 100%),linear-gradient(in oklab 180deg,var(--c5),var(--c6))}
 #more+.sec.dk{background:linear-gradient(180deg,transparent 40px,rgba(211,220,232,0.221) 40px,rgba(211,220,232,0.216) 42px,rgba(211,220,232,0.146) 67px,rgba(211,220,232,0.092) 93px,rgba(211,220,232,0.053) 118px,rgba(211,220,232,0.027) 144px,rgba(211,220,232,0.010) 169px,rgba(211,220,232,0.000) 195px),linear-gradient(180deg,transparent 40px,#0F2742 40px)}
 #top .btn.ghost{background-color:rgba(15,39,66,.62)}
+/* NO HAIRLINES: each section overlaps the one above by 1px so no light line can show between them */
+.hero~section,section~footer{margin-top:-1px}
+#more+.sec.dk{margin-top:-41px}
 </style>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/js/brands.min.js"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/js/solid.min.js"></script>
