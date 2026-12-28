@@ -392,6 +392,9 @@ header .nav ul .sub-menu a{padding:11px 14px;font-size:.92rem}}
 #contact.dk{background:linear-gradient(180deg,rgba(211,220,232,0.221) 0px,rgba(211,220,232,0.216) 2px,rgba(211,220,232,0.146) 27px,rgba(211,220,232,0.092) 53px,rgba(211,220,232,0.053) 78px,rgba(211,220,232,0.027) 104px,rgba(211,220,232,0.010) 129px,rgba(211,220,232,0.000) 155px),#0F2742}
 /* NO HAIRLINES: each section overlaps the one above by 1px so no light line can show between them */
 .hero~section,section~footer{margin-top:-1px}
+/* FORM RIM: same gradient rim and corners as the services boxes; it starts in Trust Blue because navy would vanish on this navy section */
+#contact .card{border:6px solid transparent;border-radius:26px;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(135deg,#1B4F86,#2563A6 30%,#7FB2EA 75%,#A9CBF2) border-box}
+@media(max-width:760px){#contact .card{border-width:5px;border-radius:22px}}
 </style>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/js/brands.min.js"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/js/solid.min.js"></script>
