@@ -442,6 +442,28 @@ header .nav ul .sub-menu a{padding:11px 14px;font-size:.92rem}}
 /* NO HAIRLINES: each section overlaps the one above by 1px so no light line can show between them */
 .hero~section,section~footer{margin-top:-1px}
 #more+.sec.dk{margin-top:-41px}
+/* CASE STUDY HERO, bigger: larger Big Blue BBQ logo and headline. --k is the headline fit: raise it if the second line gets longer */
+#top{--k:7.95;--f:clamp(2.2rem,5vw,3.6rem)}
+#top h1{line-height:1;letter-spacing:-.055em}
+/* space between "Big Blue BBQ" and "A brand makeover" */
+#top h1 em{display:block;width:fit-content;margin-top:.12em}
+@media(min-width:761px){
+#top.hero{padding-top:112px;padding-bottom:66px}
+#top{--lw:clamp(210px,27vw,340px);display:flex;align-items:center;min-height:calc(431.7px + 2.2*var(--f))}
+#top .wrap{--lw:inherit;flex:1;min-width:0}
+#top h1{font-size:min(89px,(min(1076px,100vw - 44px) - var(--lw) - 40px)/var(--k));max-width:none;white-space:nowrap}
+#top p.lead{margin:26px 0 28px}
+/* WATERMARK "a.", desktop only: same size and position as the home page */
+.hero::after{font-size:min(calc((483.7px + 2.2*var(--f))*1.835),130vw);top:calc(-24px - .206em)}
+}
+@media(max-width:760px){
+#top.hero{padding-top:56px}
+#top .cs-logo{height:min(164px,44vw);margin:0 0 22px}
+#top h1{font-size:min(65px,(100vw - 44px)/6.65)}
+/* keeps the a. the size it was before the hero got taller */
+.hero::after{font-size:calc((var(--tk,550px) + 2px) * 1.835)}
+#top p.lead{margin:24px 0 28px}
+}
 </style>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/js/brands.min.js"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/js/solid.min.js"></script>
@@ -455,7 +477,7 @@ header .nav ul .sub-menu a{padding:11px 14px;font-size:.92rem}}
 
 <section class="hero" id="top"><div class="orbs"><i></i><i></i></div><div class="wrap">
 <img class="cs-logo" src="Images/bigbluebbq-white.png" alt="Big Blue BBQ logo" width="280" height="288">
-<h1>Big Blue BBQ<br><em>A total brand makeover</em></h1>
+<h1>Big Blue BBQ<br><em>A brand makeover</em></h1>
 <p class="lead">Big Blue BBQ had full-scale social media management done by Authentic Services and went from a brand that posted six times a year to having one post generate over 200k impressions.</p>
 <div class="actions"><a class="btn" href="index.html#contact">Start a project</a><a class="btn ghost" href="./">Return Home</a></div>
 </div></section>
