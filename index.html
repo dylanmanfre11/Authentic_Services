@@ -400,6 +400,8 @@ header .nav ul .sub-menu a{padding:11px 14px;font-size:.92rem}}
 #top h1{font-size:calc(var(--n));line-height:1;letter-spacing:-.055em;white-space:nowrap;max-width:none;margin:calc(2.2*var(--f) + 121.65px - 2*var(--n) - var(--g)) 0 0}
 #top p.lead{margin:var(--g) 0 28px}
 @media(max-width:480px){#top{--g:32px}}
+/* PHONE HERO: the menu is at the bottom, so the space above the headline (--s) is shared between the paragraph, buttons and ticker instead */
+@media(max-width:760px){#top{--s:calc(2.2*var(--f) + 121.65px - 2*var(--n) - var(--g))}#top h1{margin-top:0}#top p.lead{margin:calc(var(--g) + .16*var(--s)) 0 calc(28px + .16*var(--s))}#top .actions{padding-bottom:calc(.68*var(--s))}}
 /* TESTIMONIAL BOX: fits the quote instead of a set height */
 .t-slide.t-long{min-height:0!important}
 </style>
