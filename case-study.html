@@ -470,6 +470,12 @@ header .nav ul .sub-menu a{padding:11px 14px;font-size:.92rem}}
 #top .lead{animation-delay:.09s}
 #top .actions{animation-delay:.18s}
 @keyframes heroup{from{opacity:0;translate:0 28px}}
+/* WANT RESULTS LIKE THESE, phones only: smaller text with space on both sides */
+@media(max-width:760px){
+.sec .wrap.cs-cta{padding-left:24px;padding-right:24px}
+.sec .cs-cta h2{font-size:min(30px,(100vw - 52px)/11.4)}
+.sec .cs-cta p{font-size:1.06rem}
+}
 </style>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/js/brands.min.js"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/js/solid.min.js"></script>
