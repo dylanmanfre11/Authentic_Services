@@ -395,6 +395,11 @@ header .nav ul .sub-menu a{padding:11px 14px;font-size:.92rem}}
 /* FORM RIM: same gradient rim and corners as the services boxes; it starts in Trust Blue because navy would vanish on this navy section */
 #contact .card{border:6px solid transparent;border-radius:26px;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(135deg,#1B4F86,#2563A6 30%,#7FB2EA 75%,#A9CBF2) border-box}
 @media(max-width:760px){#contact .card{border-width:5px;border-radius:22px}}
+/* BIG HEADLINE: --n is the headline size. The buttons sit where "Current and past clients" was, and the top margin fills whatever is left so the hero height and the "a." never change */
+#top{--f:clamp(2.2rem,5vw,3.6rem);--g:26px;--n:min(110px,(100vw - 44px)/6.65,(2.2*var(--f) + 95px)/2)}
+#top h1{font-size:calc(var(--n));line-height:1;letter-spacing:-.055em;white-space:nowrap;max-width:none;margin:calc(2.2*var(--f) + 121.65px - 2*var(--n) - var(--g)) 0 0}
+#top p.lead{margin:var(--g) 0 28px}
+@media(max-width:480px){#top{--g:32px}}
 </style>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/js/brands.min.js"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/js/solid.min.js"></script>
@@ -410,7 +415,6 @@ header .nav ul .sub-menu a{padding:11px 14px;font-size:.92rem}}
 <h1>Stay genuine<br><em>stay authentic.</em></h1>
 <p class="lead">The best marketing strategy is to show up authentically and be yourself. We run the socials so you can continue running the business you set out to scale!</p>
 <div class="actions"><a class="btn" href="#contact">Start a project</a><a class="btn ghost" href="case-study.html">Client Results</a></div>
-<div class="proof"><span class="pl">CURRENT AND PAST CLIENTS</span></div>
 </div>
 <div class="tick" aria-label="Recent partners"><div class="trk"><div class="grp">
 <!-- PARTNER LOGOS: logo files live in the Images folder. Each logo appears 5 times (the repeats fill wide screens), so update every copy when you swap one. -->
