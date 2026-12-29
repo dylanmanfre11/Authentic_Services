@@ -404,6 +404,14 @@ header .nav ul .sub-menu a{padding:11px 14px;font-size:.92rem}}
 @media(max-width:760px){#top{--s:calc(2.2*var(--f) + 121.65px - 2*var(--n) - var(--g))}#top h1{margin-top:0}#top p.lead{margin:calc(var(--g) + .16*var(--s)) 0 calc(28px + .16*var(--s))}#top .actions{padding-bottom:calc(.68*var(--s))}}
 /* TESTIMONIAL BOX: fits the quote instead of a set height */
 .t-slide.t-long{min-height:0!important}
+/* TRUSTED BY: small label above the client logos, centered between the buttons and the ticker */
+.trust{display:none;margin:0;color:#A9CBF2;font-size:.82rem;line-height:1.65;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+@media(max-width:480px){.trust{display:block;position:absolute;left:22px;bottom:calc((.68*var(--s) - 41.65px)/2)}}
+/* TRUSTED BY, wider screens: headline is a little smaller so the label fits above the logos */
+@media(min-width:481px){#top{--n:min(90px,(100vw - 44px)/6.65,(2.2*var(--f) + 52px)/2);--s:calc(2.2*var(--f) + 78.65px - 2*var(--n) - var(--g))}.trust{display:block;margin-top:21.35px}}
+@media(min-width:761px){#top h1{margin-top:var(--s)}}
+/* WATERMARK "a.", desktop only: sits slightly lower so 75% of the period shows above the ticker */
+@media(min-width:761px){.hero::after{top:calc(-24px - .206em)}}
 </style>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/js/brands.min.js"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/js/solid.min.js"></script>
@@ -419,6 +427,7 @@ header .nav ul .sub-menu a{padding:11px 14px;font-size:.92rem}}
 <h1>Stay genuine<br><em>stay authentic.</em></h1>
 <p class="lead">The best marketing strategy is to show up authentically and be yourself. We run the socials so you can continue running the business you set out to scale!</p>
 <div class="actions"><a class="btn" href="#contact">Start a project</a><a class="btn ghost" href="case-study.html">Client Results</a></div>
+<p class="trust">Trusted by:</p>
 </div>
 <div class="tick" aria-label="Recent partners"><div class="trk"><div class="grp">
 <!-- PARTNER LOGOS: logo files live in the Images folder. Each logo appears 5 times (the repeats fill wide screens), so update every copy when you swap one. -->
