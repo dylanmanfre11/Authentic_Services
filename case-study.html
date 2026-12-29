@@ -464,6 +464,12 @@ header .nav ul .sub-menu a{padding:11px 14px;font-size:.92rem}}
 .hero::after{font-size:calc((var(--tk,550px) + 2px) * 1.835)}
 #top p.lead{margin:24px 0 28px}
 }
+/* HERO TEXT ENTRANCE: same fade-up as the home page (28px, 1s, ease): headline, then paragraph, then buttons, 90ms apart */
+#top .rv{opacity:1;translate:none;transition:none}
+#top h1,#top .lead,#top .actions{animation:heroup 1s ease both}
+#top .lead{animation-delay:.09s}
+#top .actions{animation-delay:.18s}
+@keyframes heroup{from{opacity:0;translate:0 28px}}
 </style>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/js/brands.min.js"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/js/solid.min.js"></script>

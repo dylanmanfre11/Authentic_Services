@@ -412,6 +412,9 @@ header .nav ul .sub-menu a{padding:11px 14px;font-size:.92rem}}
 @media(min-width:761px){#top h1{margin-top:var(--s)}}
 /* WATERMARK "a.", desktop only: sits slightly lower so 75% of the period shows above the ticker */
 @media(min-width:761px){.hero::after{top:calc(-24px - .206em)}}
+/* HERO TEXT ENTRANCE: 1 second, same as the case study page (other sections stay at .7s) */
+.js #top .rv{transition:opacity 1s ease var(--d,0s),translate 1s ease var(--d,0s),transform .25s ease,box-shadow .25s ease}
+@media(prefers-reduced-motion:reduce){.js #top .rv{transition:none}}
 </style>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/js/brands.min.js"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/js/solid.min.js"></script>
